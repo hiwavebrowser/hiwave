@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T18:45:06.028044",
+  "generated_at": "2026-12-05T18:38:21.192030",
   "platforms": {
     "macos": {
       "parity": 0,
@@ -32,6 +32,7 @@
       "not_collected": {
         "parity_pixel_diff": "requires a GPU adapter; not collectable on a hosted Windows runner. Deliberately omitted rather than emitting the harness's 100.0 default as if it were a measurement."
       },
+      "metrics_stale": true,
       "perf_grade": "?"
     },
     "linux": {
@@ -51,14 +52,11 @@
       "not_collected": {
         "parity_pixel_diff": "requires a GPU adapter; not collectable on a hosted Linux runner. Deliberately omitted rather than emitting the harness's 100.0 default as if it were a measurement."
       },
+      "metrics_stale": true,
       "perf_grade": "?"
     }
   },
   "history": [
-    {
-      "date": "2026-09-05",
-      "macos": 88.14
-    },
     {
       "date": "2026-09-06",
       "macos": 88.14
@@ -413,6 +411,10 @@
     },
     {
       "date": "2026-12-04",
+      "macos": 0
+    },
+    {
+      "date": "2026-12-05",
       "macos": 0
     }
   ],
