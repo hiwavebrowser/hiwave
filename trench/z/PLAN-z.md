@@ -1538,3 +1538,23 @@ Stage split: build 31.8 s, render 7.5 s, layout 5.9 s. Chrome does about 0.07 ms
 ### Process
 - R1 queue (#2565): Prometheus takes #1668, #1669, #1671; Argos takes #1670, #1656, #1657, #1672; Pollux takes #1666, #1658, #1673.
 - A panic in a harness thread (capture-worker) is checked against the app path before it is counted as a HiWave crash (lesson from CRASH-TOKIO-SHUTDOWN).
+
+### 12-05 updates (Atlas)
+Landed: batch 175 (#1668, #1666, #1672), develop 1093a69e6. Batch 176 (#1671, #1679, full tier) is queued. Ready for later full batches: #1670 (narrowed fix at 8d3c3a589), #1673, #1683.
+
+**W1 yahoo click (Talos, offline replay):**
+- The delay is JS, not the network: the time-scale-0 arm is unchanged, and the clean-HAR control matches.
+- Shield OFF (engine vs Chrome): median 44.3 s. Shield ON (app default): median ~13.6 s. That ON figure is an upper bound until #1683, because the shield judged loopback URLs under replay.
+- What remains with the shield on: React's final render 5.1-5.5 s, plus timer callbacks 3-7 s.
+- Rule: every real-site timing reports both arms, labelled.
+
+New rows:
+- YAHOO-REACT-RENDER (Talos): the fixed-input benchmark. The harness is committed; the bundle stays local and sha-pinned; the shield-OFF final-commit ms is primary; it runs as a timed serial job. A LIVE mode follows. First piece is #1684 (replay `_rsc` key).
+- JS-ELEMENT-ACCESS (JS track): typed-array indexing is 180x slower than Chrome, charCodeAt 30x, measured on a standalone page.
+- SHIELD-REDIRECT-HOPS (Atlas): hops followed inside the HTTP client are not judged by the shield. Red test first.
+- REPLAY-YAHOO-SHIELD-BOOT (low): the recorded yahoo stays blank under #1683 with the shield on; live yahoo renders with the same blocks.
+- REPLAY-RSC-PICK-EDGES, REPLAY-MAX-REDIRECTS, REPLAY-REFERER-LOOPBACK (low): R1 nits on #1683 and #1684.
+- CHARSET-DETECTOR: Chrome detects an undeclared encoding; we fall back to windows-1252, or to UTF-8 when the bytes are valid UTF-8.
+- FRAME-DOC-ENCODING: iframe documents still decode as strict UTF-8. PRESCAN-EDGE-CASES (low).
+- HIDDEN-NOTES-HELD-COUNT (low, #1670 nits). B1-RECEIVER-NITS (#1679 follow-up).
+- A8 (#1678): b11 passed 2/2 on the real AX path. The Cmd+L focus bug is fixed and scoped to the asked view's window. The real-window rerun is queued.
