@@ -1558,3 +1558,9 @@ New rows:
 - FRAME-DOC-ENCODING: iframe documents still decode as strict UTF-8. PRESCAN-EDGE-CASES (low).
 - HIDDEN-NOTES-HELD-COUNT (low, #1670 nits). B1-RECEIVER-NITS (#1679 follow-up).
 - A8 (#1678): b11 passed 2/2 on the real AX path. The Cmd+L focus bug is fixed and scoped to the asked view's window. The real-window rerun is queued.
+- ADSHIELD-RETRY-LOOP (folded into #1670):
+  - Cause: on develop, yahoo's ad-block bait (a script-made `<ins>` in `<head>`) computes display:none, so the AdShield ad-recovery runs. Its failure path removes document.body every 100 ms.
+  - Effect of #1670: it stops the loader entirely, but click-to-pushState does not change. This is a correctness fix, not a speed one.
+- HIDDEN-BOXLESS-WIDTH: a boxless hidden element reads width 0px where Chrome reads 300px.
+- TEMU-CSS-LINK-ERROR (ZeuzGb repro after the rule-3 runs): temu throws css_link_error for sheets that did arrive. Lead: the load and error events of a script-inserted `<link rel=stylesheet>`.
+- W2 cluster 5 after #1672 (develop 1093a69e6, 14 sites): harness failures 7 -> 0. Worked 6, inconclusive 5, no effect 3 (amplitude, figma, npr go to CLICK-NO-EFFECT). hilton is live variance.
