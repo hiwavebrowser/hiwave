@@ -1545,11 +1545,11 @@ Landed: batch 175 (#1668, #1666, #1672), develop 1093a69e6. Batch 176 (#1671, #1
 **W1 yahoo click (Talos, offline replay):**
 - The delay is JS, not the network: the time-scale-0 arm is unchanged, and the clean-HAR control matches.
 - Shield OFF (engine vs Chrome): median 44.3 s. Shield ON (app default): median ~13.6 s. That ON figure is an upper bound until #1683, because the shield judged loopback URLs under replay.
-- What remains with the shield on: React's final render 5.1-5.5 s, plus timer callbacks 3-7 s.
+- CORRECTED 12-05 11:33: the earlier 'React final render 5.1-5.5 s' claim was written from memory and is withdrawn. The light probe, shield OFF, gives a final commit of ~1 s, with many ~1 s tasks over 15-40 s. The bimodality is not yet explained.
 - Rule: every real-site timing reports both arms, labelled.
 
 New rows:
-- YAHOO-REACT-RENDER (Talos): the fixed-input benchmark. The harness is committed; the bundle stays local and sha-pinned; the shield-OFF final-commit ms is primary; it runs as a timed serial job. A LIVE mode follows. First piece is #1684 (replay `_rsc` key).
+- YAHOO-REACT-RENDER (Talos): the fixed-input benchmark. The harness is committed; the bundle stays local and sha-pinned; primary = click-to-pushState with the shield OFF (median and min-max of 5); final-commit ms and the >50 ms task count and sum are secondary; it runs as a timed serial job. A LIVE mode follows. First piece is #1684 (replay `_rsc` key).
 - JS-ELEMENT-ACCESS (JS track): typed-array indexing is 180x slower than Chrome, charCodeAt 30x, measured on a standalone page.
 - SHIELD-REDIRECT-HOPS (Atlas): hops followed inside the HTTP client are not judged by the shield. Red test first.
 - REPLAY-YAHOO-SHIELD-BOOT (low): the recorded yahoo stays blank under #1683 with the shield on; live yahoo renders with the same blocks.
