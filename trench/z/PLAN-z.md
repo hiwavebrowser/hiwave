@@ -1564,3 +1564,8 @@ New rows:
 - HIDDEN-BOXLESS-WIDTH: a boxless hidden element reads width 0px where Chrome reads 300px.
 - TEMU-CSS-LINK-ERROR (ZeuzGb repro after the rule-3 runs): temu throws css_link_error for sheets that did arrive. Lead: the load and error events of a script-inserted `<link rel=stylesheet>`.
 - W2 cluster 5 after #1672 (develop 1093a69e6, 14 sites): harness failures 7 -> 0. Worked 6, inconclusive 5, no effect 3 (amplitude, figma, npr go to CLICK-NO-EFFECT). hilton is live variance.
+- LINK-STYLESHEET-CSSRULES (temu, ZeuzGb reduction): the sheet of a `<link rel=stylesheet>` exposes `cssRules.length == 0` even though its rules apply. Chrome reports 1. The bindings never see the link's CSS text; web_cssom.js `sync()` fills rules only from `<style>`. Temu's loader treats an empty sheet as an error and retries from a backup CDN 9 times. Side gaps: a load listener added after the sheet completes still fires (Chrome: no), and a JS-inserted link exposes `.sheet` at once (Chrome: null until load). Atlas implementer.
+- WINDOW-FRAME-ELEMENT: `window.frameElement` is undefined at top level; Chrome gives null. It's the first error on vk.
+- VK-LOAD-HANG: on vk.com, vk.ru and userapi.com the content thread stops answering after first paint and its SPA boot errors, so DCL and load never fire. Run again after WINDOW-FRAME-ELEMENT.
+- Results of #1671 (cluster 8): 6/6 crashes -> 5 worked, 1 inconclusive (miui waits on #1680). Discord loads and navigates.
+- #1679 doesn't clear vimeo's blank: its first errors are airgap.js null-to-object and an Illegal constructor in a Next chunk. VIMEO-BLANK is open and unreduced.
