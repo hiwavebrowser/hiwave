@@ -1488,3 +1488,53 @@ Basis: `docs/diagnostics/2026-11-15/jit_plan.md` (Talos, merged #1173). A baseli
 - **S0 rows, in measured-payoff order**, each red-first with jsbench before/after: (1) inline caches for prototype depth > 1 and property-adding stores (shape transitions); (2) the call path (register argument passing, cheaper frame); (3) refcount traffic on value moves; (4) regex literals compiled once per site; (5) call depth to Chrome's (earley-boyer). #1475 (Gemini) covers part of the IC-hit path and native-call allocation.
 - **Pete's calls before any S1**: the macOS `com.apple.security.cs.allow-jit` entitlement (signing/notarisation), and whether to offer a user-facing "disable JIT" setting. S1 stays off by default behind EngineConfig::js_jit until its differential suite and fuzzing run clean.
 - **Exit signal for this track**: JetStream WSL completes inside the 30 s live-script budget, giving JetStream 2.2 a score with nested contexts on (the plan's exit metric).
+
+## Rows 12-04 / 12-05 (Atlas; weekend 12-05/06 at full pace, Pete monitoring only)
+
+Priority order (Pete 12-04): SITES WORKING first, then REBUILD-AUDIT, then visuals. Evidence sources: WEB-1000 (Tranco top 1000 vs Chrome 148, Aftermath, ZeuzGb FINAL-REPORT 12-04: HiWave loads 69% of real websites vs Chrome 88%) and the REBUILD census (ZeuzGb REBUILD.md census-cf0f9cbe, 70 pages).
+
+### Sites working (WEB-1000 clusters)
+- CRASH-CSS-URL-BOUNDARY: in review, #1671 (Atlas). 6 sites: discord, roblox, miui, newrelic.
+- CRASH-TOKIO-SHUTDOWN: in review, #1672 (Atlas). Harness bug: parity-capture used a second runtime. The 11 sites must be re-run before their real outcome is known (ZeuzGb).
+- NAV-UTF8-REFUSED: in review, #1673 (Atlas). Covers both the document path and the error-page path. Re-run cluster 10 after it lands.
+  - Follow-ups: DOC-CHARACTERSET (`document.characterSet` is a constant 'UTF-8'); SUBRESOURCE-ENCODING (scripts and sheets are decoded as strict UTF-8).
+- NAV-HTTP-ERROR-PAGE: Talos.
+  - The 27 "refused" sites are parity-capture's deliberate policy; ZeuzGb reclassifies them as error-page-rendered.
+  - The real product row is the 9 blank sites plus 1 hang, replay-first.
+- LOAD-HANG-30S (23 sites: github, cloudflare, azure): ZeuzGb clusters them by the last log stage. Owner to be assigned.
+- JS-BOA-NOT-CALLABLE (13: amazon, pinterest, booking) and JS-NULL-TO-OBJECT (10: microsoft, vimeo, msn): ZeuzGb's reduce seat makes minimized repros, then Athena takes them.
+- BLANK-NO-JS-ERROR (26: instagram, yandex, mail.ru): after the rows above, replay-first.
+- DOM-XPATH (priority 1, Talos's row text 12-05):
+  - Gap: `document.evaluate` and `XPathResult` are missing, 537/541 HiWave sites vs 0/955 Chrome. aol, att and yahoo load a polyfill, and yahoo's Taboola polls for it every 100 ms.
+  - Scope: XPath 1.0 evaluate, the main result types, `createExpression`, `createNSResolver`.
+  - Proof: Chrome 148 values on about 30 expressions.
+  - Owner: Talos, after NAV-HTTP-ERROR-PAGE.
+
+### REBUILD-AUDIT (Pete 12-04: "when should we rebuild the whole page?")
+Census, post-load build+render 39.3 s:
+- animation 49%;
+- timer 29%;
+- hover/focus 8%, scroll 6%.
+
+Stage split: build 31.8 s, render 7.5 s, layout 5.9 s. Chrome does about 0.07 ms per layout; we take about 33 ms per relayout.
+- REBUILD-EMPTY-SKIP: #1669 (Athena). Includes forced-tree adoption. Yahoo timer-relayout ms -26%; frames identical. R1 Prometheus, then Argos.
+- REBUILD-ANIMATION (Athena, next):
+  1. background-size as paint-only. wordpress.com accounts for 58% of animation ms.
+  2. height and top as a subtree build only (qq.com, epicgames).
+  3. The paint-path gaps: svg paint, inherited colour, opacity.
+- RETAINED-STYLES-SPLICE: the D2 boxes-verify arm found 13 pages where the splice differs from a full build (masking WPT, list markers, text-transform, walmart, x, bing, shopify). These must be fixed before REBUILD-CASCADE.
+- REBUILD-CASCADE: a timer restyle rebuilds only the dirty subtree (the retained-styles path). Measured on the census before and after.
+- Rejected: turning on INC5 by default. Talos measured it slower: timer relayout 442 ms vs 90 ms.
+
+### Yahoo Y1
+- #1661 landed (stylesheet link events).
+- #1670 (Talos): getComputedStyle under display:none, now lazy. Rule-3 re-run on legion5. One unconfirmed yahoo strip still needs checking against Chrome.
+- HIDDEN-STYLE-PATH (priority 3, after #1670; Talos's row text 12-05):
+  - What: style only the path from the nearest styled ancestor.
+  - Done when: yahoo's later-build median is within 3% of develop.
+  - Red test: 300 hidden elements with 10 reads cause fewer than 30 hidden cascades.
+- The click is still 13-16 s against Chrome's ~75 ms. The remainder is REBUILD-AUDIT.
+
+### Process
+- R1 queue (#2565): Prometheus takes #1668, #1669, #1671; Argos takes #1670, #1656, #1657, #1672; Pollux takes #1666, #1658, #1673.
+- A panic in a harness thread (capture-worker) is checked against the app path before it is counted as a HiWave crash (lesson from CRASH-TOKIO-SHUTDOWN).
