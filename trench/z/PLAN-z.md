@@ -1638,5 +1638,6 @@ New rows:
 - CLEAR-BOTH-FLEX-BESIDE-FLOAT (backlog, 12-06): a `clear: both; display: flex` container after a float sits beside it (x 180) instead of below (Chrome x 0).
 - VIDEO-POSITION-OFFSET (backlog, 12-06): in the vid.html repro, videos sit at x 4 / y 393 where Chrome has 0 / 375 (sizes are right after #1725).
 - IMG-ATTR-UNITS (backlog, 12-06): <img width=245px> has the same attribute parse bug #1725 fixed for video (explicit_width in the engine's lib.rs); use html_dimension().
+- ASPECT-RATIO-IN-GRID-ITEM (backlog, 12-06): a block with aspect-ratio: 2 / 1 inside a grid item is laid out at the viewport width: 640 tall in a 200px column where Chrome gives 100.
 - #1699 CONTAINER NOTE (ZeuzGb 12-05): yahoo (6), youtube (286) and x (23) all ship @container rules, so the sheet-level guard in ea580f231 gives no win there. #1699 is being narrowed: the slow path only for elements with a query-container ancestor.
 - SHIELD-CHECK RULE (12-05): before claiming a site win, run the cost-causing scripts' URLs through hiwave_shield::AdBlocker::check. On yahoo, 27 of 40 style-only forced getComputedStyle calls come from blocked trackers (Rapid, Taboola), so (A) is reported shield-off and shield-on.
