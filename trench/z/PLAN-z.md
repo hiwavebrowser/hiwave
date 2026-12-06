@@ -1619,5 +1619,7 @@ New rows:
 - GATE-QUEUE-PRIORITY (gate tooling, 12-06): the 02:00 periodic stress job (4.5 h) ran ahead of gate182c and cost ~4 h. Gates should outrank periodic jobs, or periodic jobs should yield between stages.
 - SPOTLIGHT-SCRATCH (aftermath, 12-06): Spotlight indexed cloned targets and held load ~13 for 10 min. Mark scratch and target trees as not indexed.
 - WALL-LOAD-TEST-HANG (gate tooling, 12-06): test_gate_lanes.py / test_gate_tool.py call the real runner.wait_load and hang at load >= ~12. Stub load1 in the test bed.
+- LYFT-BANNER-TEXT (backlog, 12-06): after #1689 RustKit draws lyft's privacy-notice banner box at the lower right, but its text isn't painted in view (words 65 vs Chrome 86). Find why the banner text is missing (clip, color, font load or overflow).
+- CE-HTML-NAMESPACE-ONLY (backlog, 12-06, from the #1714 R1): custom-element upgrade candidates match by name and ignore namespace, so an <x-p> inside <svg> upgrades. The spec says HTML namespace only. Check against Chrome 148 first.
 - #1699 CONTAINER NOTE (ZeuzGb 12-05): yahoo (6), youtube (286) and x (23) all ship @container rules, so the sheet-level guard in ea580f231 gives no win there. #1699 is being narrowed: the slow path only for elements with a query-container ancestor.
 - SHIELD-CHECK RULE (12-05): before claiming a site win, run the cost-causing scripts' URLs through hiwave_shield::AdBlocker::check. On yahoo, 27 of 40 style-only forced getComputedStyle calls come from blocked trackers (Rapid, Taboola), so (A) is reported shield-off and shield-on.
