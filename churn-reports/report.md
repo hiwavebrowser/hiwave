@@ -1,6 +1,6 @@
 # Code Churn Analysis Report
 
-**Generated:** 2026-11-29 06:17:26
+**Generated:** 2026-12-06 06:27:54
 
 ## Overview
 
@@ -195,7 +195,7 @@ Based on the churn analysis, consider reviewing the following areas:
 
 2. **Line Range Hotspots**
    - Specific line ranges in these files are being modified repeatedly. This may indicate ongoing bug fixes or feature adjustments in localized areas.
-   - Files: `parity-baseline/parity_test_results.json`, `crates/rustkit-engine/src/lib.rs`, `trench/wpt/last-run.json`, `parity-baseline/baseline_report.json`, `parity-baseline/captures/sticky-scroll.ppm`
+   - Files: `crates/rustkit-engine/src/lib.rs`, `parity-baseline/captures/sticky-scroll.ppm`, `parity-baseline/captures/css-selectors.ppm`, `parity-baseline/parity_test_results.json`, `parity-baseline/baseline_report.json`
 
 3. **Cross-Platform Synchronization**
    - These files are modified across all repositories. Consider creating a shared module or ensuring changes are consistently applied.
