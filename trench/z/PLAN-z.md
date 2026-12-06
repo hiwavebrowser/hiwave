@@ -1641,5 +1641,8 @@ New rows:
 - ASPECT-RATIO-IN-GRID-ITEM (backlog, 12-06): a block with aspect-ratio: 2 / 1 inside a grid item is laid out at the viewport width: 640 tall in a 200px column where Chrome gives 100.
 - GLYPHKEY-SIZE-TRUNCATION (backlog, 12-06): GlyphKey stores font_size*10 truncated, so 13.333px (the default input size) draws 0.25% narrow on every text path. Carry the exact size or a finer fixed point.
 - WEBFONT-SUBSET-PER-CHAR (backlog, 12-06, after #1738): pick the unicode-range subset per character, so Cyrillic text in a Google-Fonts-subset family draws in that family's cyrillic file, not a fallback.
+- TEXTINPUT-PLACEHOLDER-SPACING (backlog, after #1739): placeholder text draws without letter/word-spacing or text-transform; measure Chrome first.
+- IME-CARET-ONE-RUN (backlog, after #1736): the engine's IME caret (it positions the OS candidate window) still uses the old single-font measure.
+- TEXT-TRANSFORM-EDGES (backlog): lowercase Greek final sigma (σ vs ς at a word end) and capitalize using titlecase, not uppercase.
 - #1699 CONTAINER NOTE (ZeuzGb 12-05): yahoo (6), youtube (286) and x (23) all ship @container rules, so the sheet-level guard in ea580f231 gives no win there. #1699 is being narrowed: the slow path only for elements with a query-container ancestor.
 - SHIELD-CHECK RULE (12-05): before claiming a site win, run the cost-causing scripts' URLs through hiwave_shield::AdBlocker::check. On yahoo, 27 of 40 style-only forced getComputedStyle calls come from blocked trackers (Rapid, Taboola), so (A) is reported shield-off and shield-on.
