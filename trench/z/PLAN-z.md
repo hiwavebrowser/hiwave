@@ -1695,6 +1695,9 @@ New rows:
 - BROKEN-IMAGE-ALT-FALLBACK (correctness, 12-07): our broken-image boxes don't behave like Chrome's (alt text box at the width/height attributes, doesn't shrink). Real sites have broken images too, so fix it regardless of how HARs are recorded. atlas-impl2 after the flag.
 - #1729 wikipedia fix (12-07): head a45dfbb1a: the cause was an abspos checkbox keeping its trailing space (extra line, title bar 50 vs 39.6). Anchors all move toward Chrome; wikipedia diff % rises 13.96 -> 15.31 because the page above the heading is still 24 px low (judge on anchors, not %).
 - WIKI-ABOVE-HEADING-24PX (correctness, 12-07): wikipedia content above the article heading sits 24 px below Chrome. atlas-impl.
+  -> cause: grid.rs re-stacks a grid item's children by hand and banks an empty child's bottom margin (item 48 vs Chrome 24). Red 209e62dfc on fix/grid-item-self-collapse; ~20-line fix approved 12-07.
+- FLOW-ROOT-MARGIN-COLLAPSE (correctness, 12-07): display:flow-root doesn't stop parent/first-child margin collapse (establishes_bfc excludes flow-root on purpose); empty child's margins escape, box 0 vs Chrome 24.
+- GRID-RESTACK-REFACTOR (refactor, later): replace grid.rs's hand-rolled child re-stack (~2480-2865) with layout_block_children_with_collapse.
 - WIKI-PAGE-TOOLS-DROPDOWN (correctness, 12-07): page-tools dropdown 2 px wide, its "more" button isn't drawn; tab toolbar 35.11 vs Chrome 32.
 - BUTTON-LABEL-ONE-RUN (correctness, small, 12-07): button labels are centred with the old single-font measure (renderer lib.rs ~6363); route through the shared run.
 - TEXT-TRANSFORM-CROSS-NODE (correctness, 12-07): capitalize ignores the previous text node's last letter (foo<b>bar</b> -> FooBar, Chrome Foobar).
