@@ -1729,3 +1729,6 @@ New rows:
   - BLOCK-WIDTH-MIN-CONTENT (correctness, owner open): width: min-content (and max-content/fit-content) on a block is unsupported.
   - FACEBOOK-PERCENT-HEIGHT-CHAIN (correctness, owner open): facebook's percentage-height chain resolves short (sized image 638x20 vs Chrome 638x730 under the unsized fallback); trace the chain.
   - FLEX-ITEM-RATIO-NON-REPLACED (correctness, owner open): flex-item sizing ignores aspect-ratio on non-replaced boxes.
+- MSE-M2 (feature, 12-07, owner mse-m2 implementer; docs/design/MEDIA_AVF.md §4/§5.2; why: Pete's 12-07 hand test, YouTube plays nothing, no window.MediaSource): status in-progress, PLAN POSTED TO ATLAS, no code yet. Checkout ~/Repos/.worktrees/mse-m2 off develop 7ceb5c824, branch feat/mse-bindings. Branches only (PR cap 20/20).
+  -> finding: develop has M1 steps 1-3 only. play() still rejects, pause() is a no-op, Command has no Play/Pause/Seek, and media-avf is off in hiwave-app. MSE playback needs the element's play/pause/seek/timeupdate state machine (M1.4) and the feature on in the build Pete tests. Plan asks Atlas: M2 builds that state machine shared, MSE first; AVPlayer src wiring stays M1.4's.
+  -> stages: (a) bindings + fMP4 demux + VT decode to the first frame on a local fMP4 page; (b) A/V playback + seek; (c) YouTube e2e.
