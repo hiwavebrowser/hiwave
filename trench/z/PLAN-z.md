@@ -1748,6 +1748,7 @@ New rows:
 - INLINE-CLIENTRECTS-FRAGMENTS (correctness, 12-07): getClientRects on a wrapped inline returns one union rect; Chrome one per line fragment.
 - #1729 vs WPT 009 (12-07, #2894): 009 moves 34,298 -> 34,338 px vs Chrome's multicol render because the middle line gains the one space Chrome also has (280; develop 260). Chrome gives one space across an absolute <i>, <div> or <span> alike; freezing 009 would diverge from Chrome. Atlas to decide; default keep.
 - CHATGPT-BLANK (correctness, 12-07): chatgpt (new board site) renders a blank frame (1.99% non-background).
+  - Diagnosis (atlas-impl 12-07, exchange #2900): not blank, not walled, no JS failure. Same DOM as Chrome on the HAR (422 chars both). The board's LOADS floor is absolute (non-background < 0.02); Chrome's own frame is only 3.29%. Proposed: blank only when ours < 0.02 AND < 0.5x Chrome's fraction (also scorer_v2, GATES.md); awaiting the coordinator's call. Real gaps: external sprite <use href=file.svg#id> unsupported (SVG-USE-EXTERNAL), composer/chip order (layout), missing fills; one microtask-runaway RangeError (our 5 s job cap) to look at separately.
 - MULTICOL (feature, 12-07): multi-column layout (`columns`, `column-count/width/gap/rule/fill/span`, `break-*`) is not implemented; content lays out in one column. Previously noted only inside C8d (11-07) and the T13 census list in C12. WPT position-absolute-in-inline-009 needs it (batch 193 records 009 as a judged exception, #2894).
 
 ### MICROSOFT-MAIN-SHORT → SLOTCHANGE-EVENT (atlas-impl, 2026-12-07, open)
