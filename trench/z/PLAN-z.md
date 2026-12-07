@@ -1667,6 +1667,10 @@ New rows:
 - PINGFANG-300-THIN (correctness, 12-07): 'PingFang SC' at weight 300 is Thin in Chrome, Light in ours.
 - CAPTURE-EXACT-GLYPHS: branch fix/capture-exact-glyphs (d0374c60a, from #1752's head), awaiting #1752 landing + a PR slot.
 - WS-SIGNUP-FIELD-BOX (correctness, Pete-visible, rwpg187c 12-07): workspace.google signup business-name field (Material outlined text field): the outlined box is ~26 px tall, the typed text + caret hang below its bottom edge, the floating label is clipped to "Busine...". Same in develop and batch 187. Screens: scratchpad rw187max/caret-wsform.png. atlas-impl2 after WORKER-ATOB-BTOA.
+  -> part 1 branch fix/ws-signup-field-box (abspos height:100% re-sized after the flex item grows to min-height). Remaining: width (ABSPOS-PERCENT-WIDTH-BASE) and label clip (ABSPOS-STATIC-BLOCK-CB), both on #1733's branch.
+- ABSPOS-STATIC-BLOCK-CB (correctness, broad, 12-07): an abspos box inside a non-positioned block uses that block as its containing block, not the nearest positioned ancestor (label at x=28 vs Chrome 16). Block-level twin of #1733. atlas-impl2, stacked on #1733.
+- GRID-AUTO-ROW-PERCENT-MIN-HEIGHT (correctness, 12-07): a grid auto row doesn't stretch to an item's percentage min-height (Chrome 100, ours 18).
+- BRANCHES (atlas-impl2, 12-07): fix/worker-atob-btoa (on worker-global-scope-classes), fix/clip-path-parse-strict, fix/ws-signup-field-box, fix/min-height-percent-base (on #1729). Exchange #2839/#2841.
 - WORKSPACE-HERO-OVERLAP (correctness, rwpg187c 12-07): workspace.google/gmail hero: "Gemini in Gmail" heading overlaps the product mock-up, both arms; 1 uncaught error on the page in both arms (check whether it's the cause first).
 - TEXTINPUT-GEEZA-LATIN: NOT A BUG (540.2 was measured before #1750's HOLD fix); exemption removed in #1750 14fd03607 (test-only, after batch 188's cut -> rides the next batch).
 - KANA-FALLBACK-ADVANCE: branch fix/kana-fallback-advance (optical size for fallback faces), awaiting a PR slot.
