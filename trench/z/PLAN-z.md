@@ -1678,6 +1678,12 @@ New rows:
   -> BRANCHES (stacked, land in order): #1733 -> fix/abspos-static-block-cb -> fix/abspos-percent-width-base (netflix replay varies 4/4 runs on this one only: explain before gating); fix/min-height-percent-base -> fix/grid-percent-min-height-row. Workspace field = Chrome (360x56, label unclipped) with fix/ws-signup-field-box. Exchange #2846/#2849.
 - WALMART-CARD-WRAPPER-HEIGHT (correctness, 12-07): walmart card wrapper 1640 px tall vs Chrome 578 (replay). atlas-impl2.
 - SHOPIFY-MEGAMENU-GRID-ITEMS (correctness, 12-07): shopify mega-menu grid items 446 wide vs Chrome 228, exposed once the panel is 1280 wide. atlas-impl2.
+  -> branch fix/grid-percent-width-contribution (shopify 495 better / 62 worse: footer flag list moved 345 px up; trace before PR).
+- WALMART-CARD-WRAPPER-HEIGHT -> branch fix/grid-item-percent-padding (walmart wrapper 578 = Chrome, 737 better / 0 worse). Land before or with fix/abspos-static-block-cb (its 56 walmart losses ride on the 1640 wrapper).
+- #1733 PRIORITY (12-07): also a speed win: walmart layout-tree build 15 s -> 1.2 s, script 19 s -> 3.6 s; develop exceeds the 30 s capture limit without it. R1 moved to Prometheus.
+- REPLAY NOISE (12-07): ~/Repos/.worktrees/handtest-runs/replay-tools-727 replay server lacks request_queue_size=256; bursts get refused and pages take different script paths per run. Use develop's tools/replay/server.py only.
+- FLEX-PERCENT-MARGIN-BASE (correctness, 12-07): margin-top:10% gives 10 (column flex) / 7 (row flex); Chrome 60 both.
+- FLEX-GRID-ITEM-PERCENT-MAX-WIDTH (correctness, 12-07): a flex grid item's percentage max-width is ignored (200 vs Chrome 100).
 - GRID-AUTO-ROW-PERCENT-MIN-HEIGHT (correctness, 12-07): a grid auto row doesn't stretch to an item's percentage min-height (Chrome 100, ours 18).
 - BRANCHES (atlas-impl2, 12-07): fix/worker-atob-btoa (on worker-global-scope-classes), fix/clip-path-parse-strict, fix/ws-signup-field-box, fix/min-height-percent-base (on #1729). Exchange #2839/#2841.
 - WORKSPACE-HERO-OVERLAP (correctness, rwpg187c 12-07): workspace.google/gmail hero: "Gemini in Gmail" heading overlaps the product mock-up, both arms; 1 uncaught error on the page in both arms (check whether it's the cause first).
