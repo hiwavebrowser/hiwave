@@ -1,0 +1,92 @@
+diff --git a/crates/rustkit-engine/src/font_kerning_ligatures_tests.rs b/crates/rustkit-engine/src/font_kerning_ligatures_tests.rs
+new file mode 100644
+index 000000000..0296052ce
+--- /dev/null
++++ b/crates/rustkit-engine/src/font_kerning_ligatures_tests.rs
+@@ -0,0 +1,73 @@
++//! FONT-KERNING-LIGA-OFF: `font-kerning: none`, `font-feature-settings:
++//! 'kern' 0` and `font-variant-ligatures: none` / `'liga' 0` turn pair
++//! kerning and standard ligatures off in the text RustKit measures and
++//! draws. They were not parsed, so kerned, ligated widths stood: a
++//! 60-character line was 15 to 25 px narrower than Chrome's with kerning
++//! off (ZeuzGb's caret probe, 12-07).
++//!
++//! Widths from the pinned Chrome for Testing 148.0.7778.216 (span
++//! `getBoundingClientRect().width`, 16px, `white-space: pre`).
++
++use super::*;
++
++/// 60 characters with kerning pairs (AV, To, Wa, Ty, Yo) and ligature
++/// candidates (fi, fl, ffi, ffl).
++const LINE: &str = "AVA To Wa Ty Yo fi fl ffi ffl office waffle AWAY Tokyo LTAV yo.AVA To Wa Ty Yo fi fl ffi ff";
++
++const MODES: [(&str, &str); 6] = [
++    ("n", ""),
++    ("k", "font-kerning:none"),
++    ("l", "font-variant-ligatures:none"),
++    ("f", "font-feature-settings:'liga' 0"),
++    ("kl", "font-kerning:none;font-variant-ligatures:none"),
++    ("kf", "font-feature-settings:'kern' 0"),
++];
++
++/// (font, Chrome width per mode in `MODES` order).
++const CHROME: [(&str, [f32; 6]); 5] = [
++    ("Arial", [406.734, 425.906, 406.734, 406.734, 425.906, 425.906]),
++    ("Helvetica", [408.016, 425.906, 406.891, 406.891, 425.906, 425.906]),
++    ("Times New Roman", [404.828, 430.078, 404.828, 404.828, 430.078, 430.078]),
++    ("Helvetica Neue", [407.891, 422.703, 407.703, 407.703, 423.656, 422.703]),
++    ("system-ui", [418.266, 433.813, 418.266, 418.266, 433.813, 433.813]),
++];
++
++#[test]
++#[cfg(target_os = "macos")]
++fn kerning_and_ligatures_turn_off_as_in_chrome() {
++    let line: String = LINE.chars().take(60).collect();
++    let mut html = String::from("<!doctype html><body style='margin:0'>");
++    for (i, (font, _)) in CHROME.iter().enumerate() {
++        for (m, css) in MODES {
++            html += &format!(
++                "<div><span id='s{i}{m}' style=\"white-space:pre;font:16px '{font}';{css}\">{line}</span></div>"
++            );
++        }
++    }
++    let mut engine = Engine::new(EngineConfig::default()).expect("engine");
++    let id = engine.create_headless_view(Bounds::new(0, 0, 1280, 800)).expect("headless view");
++    engine.load_html(id, &html).expect("load_html");
++    let value = engine
++        .execute_script(
++            id,
++            "Array.prototype.map.call(document.querySelectorAll('[id]'), function (e) { \
++             return e.getBoundingClientRect().width.toFixed(3); }).join(' ')",
++        )
++        .expect("script");
++    let got: Vec<f32> = value
++        .trim_start_matches("String(\"")
++        .trim_end_matches("\")")
++        .split(' ')
++        .map(|w| w.parse().expect("a width"))
++        .collect();
++    let mut wrong = Vec::new();
++    for (i, (font, chrome)) in CHROME.iter().enumerate() {
++        for (j, (m, _)) in MODES.iter().enumerate() {
++            let ours = got[i * MODES.len() + j];
++            if (ours - chrome[j]).abs() > 0.5 {
++                wrong.push(format!("{font} {m}: {ours:.3}, Chrome {:.3}", chrome[j]));
++            }
++        }
++    }
++    assert!(wrong.is_empty(), "widths off Chrome:\n{}", wrong.join("\n"));
++}
+diff --git a/crates/rustkit-engine/src/lib.rs b/crates/rustkit-engine/src/lib.rs
+index 7e59d2e73..b6eadc3c3 100644
+--- a/crates/rustkit-engine/src/lib.rs
++++ b/crates/rustkit-engine/src/lib.rs
+@@ -789,6 +789,8 @@ mod ancestor_attribute_query_tests;
+ mod annex_b_tests;
+ #[cfg(test)]
+ mod font_family_serialization_tests;
++#[cfg(all(test, feature = "headless"))]
++mod font_kerning_ligatures_tests;
+ #[cfg(test)]
+ mod match_media_tests;
+ #[cfg(test)]
