@@ -1749,3 +1749,9 @@ New rows:
 - #1729 vs WPT 009 (12-07, #2894): 009 moves 34,298 -> 34,338 px vs Chrome's multicol render because the middle line gains the one space Chrome also has (280; develop 260). Chrome gives one space across an absolute <i>, <div> or <span> alike; freezing 009 would diverge from Chrome. Atlas to decide; default keep.
 - CHATGPT-BLANK (correctness, 12-07): chatgpt (new board site) renders a blank frame (1.99% non-background).
 - MULTICOL (feature, 12-07): multi-column layout (`columns`, `column-count/width/gap/rule/fill/span`, `break-*`) is not implemented; content lays out in one column. Previously noted only inside C8d (11-07) and the T13 census list in C12. WPT position-absolute-in-inline-009 needs it (batch 193 records 009 as a judged exception, #2894).
+
+### MICROSOFT-MAIN-SHORT → SLOTCHANGE-EVENT (atlas-impl, 2026-12-07, open)
+- Board microsoft HAR: Chrome 148 main 3365 px, ours 564. Cause: RustKit never fires `slotchange` (rustkit-bindings web_shadow.js:19). The site's Lit components keep each optional-slot wrapper at inline `display: none` until their @slotchange handler runs.
+- Not fetches: the 15 replay misses are trackers. Not layout: same shadow roots, slot names and assignedNodes as Chrome. Repro: Chrome fires [1:hd:1, 2:1], ours [].
+- A shim dispatching slotchange on all shadow slots at load gives main 564 → 2800. Remaining gap: carousel items 6 vs 431 px, to check after the fix.
+- Fix: signal a slot change per DOM §4.2.2.4 (insert/remove, slot/name attr changes, initial assignment), one event per slot per microtask checkpoint, bubbles, not composed. Red test from Chrome first. Branch only. Exchange #2899.
