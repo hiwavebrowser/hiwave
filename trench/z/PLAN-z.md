@@ -1741,3 +1741,4 @@ New rows:
 - INLINE-CLIENTRECTS-FRAGMENTS (correctness, 12-07): getClientRects on a wrapped inline returns one union rect; Chrome one per line fragment.
 - #1729 vs WPT 009 (12-07, #2894): 009 moves 34,298 -> 34,338 px vs Chrome's multicol render because the middle line gains the one space Chrome also has (280; develop 260). Chrome gives one space across an absolute <i>, <div> or <span> alike; freezing 009 would diverge from Chrome. Atlas to decide; default keep.
 - CHATGPT-BLANK (correctness, 12-07): chatgpt (new board site) renders a blank frame (1.99% non-background).
+- MULTICOL (feature, 12-07): multi-column layout (`columns`, `column-count/width/gap/rule/fill/span`, `break-*`) is not implemented; content lays out in one column. Previously noted only inside C8d (11-07) and the T13 census list in C12. WPT position-absolute-in-inline-009 needs it (batch 193 records 009 as a judged exception, #2894).
