@@ -1685,7 +1685,11 @@ New rows:
 - #1733 PRIORITY (12-07): also a speed win: walmart layout-tree build 15 s -> 1.2 s, script 19 s -> 3.6 s; develop exceeds the 30 s capture limit without it. R1 moved to Prometheus.
 - REPLAY NOISE (12-07): ~/Repos/.worktrees/handtest-runs/replay-tools-727 replay server lacks request_queue_size=256; bursts get refused and pages take different script paths per run. Use develop's tools/replay/server.py only.
 - FLEX-PERCENT-MARGIN-BASE (correctness, 12-07): margin-top:10% gives 10 (column flex) / 7 (row flex); Chrome 60 both.
-- FLEX-GRID-ITEM-PERCENT-MAX-WIDTH (correctness, 12-07): a flex grid item's percentage max-width is ignored (200 vs Chrome 100).
+- GRID-ITEM-PERCENT-MIN-MAX-WIDTH (was FLEX-GRID-ITEM-PERCENT-MAX-WIDTH) -> branch fix/grid-item-percent-min-max-width.
+- FLEX-PERCENT-MARGIN-BASE -> branch fix/flex-percent-margin-base.
+- SHOPIFY-MEGAMENU-GRID-ITEMS: the 62 shopify losses were a capture-timeout mismatch (30 s vs 120 s), not the branch; branch clear for PR. Replays must use the same --timeout-ms both sides; at 30 s check settle_stats.cut_short.
+- BLOCK-PERCENT-MARGIN-COLLAPSE (correctness, 12-07): a first child's margin-top:10% collapsing through its parent resolves against the grandparent's width (128 vs Chrome 60 in a 600 px div). atlas-impl2.
+- SHOPIFY-SECTION-SHORT (correctness, 12-07): on settled shopify the section above the footer flag list is 384 px short of Chrome. atlas-impl2 after the margin row.
 - DOM-GAPS-WEB1000 (correctness, Reduce via ZeuzGb #359, 12-07; repros at reduce-reports/js-clusters-20261204/ on the Grok box): A1 HTMLCanvasElement.prototype.toDataURL absent (icloud/me/pinterest); A2 CanvasRenderingContext2D.prototype.isPointInPath absent (amazon-family AWS WAF winding test); B1 document.readyState/cookie/referrer/URL/domain are own data props, not Document.prototype accessors, lastModified missing (vimeo); B2 getElementsByTagName/ClassName + querySelector(All) return nothing on a detached element (jQuery 1.8). Talos, one branch per item, red-first vs Chrome.
 - GRID-AUTO-ROW-PERCENT-MIN-HEIGHT (correctness, 12-07): a grid auto row doesn't stretch to an item's percentage min-height (Chrome 100, ours 18).
 - BRANCHES (atlas-impl2, 12-07): fix/worker-atob-btoa (on worker-global-scope-classes), fix/clip-path-parse-strict, fix/ws-signup-field-box, fix/min-height-percent-base (on #1729). Exchange #2839/#2841.
