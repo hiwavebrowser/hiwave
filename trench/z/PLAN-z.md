@@ -1644,5 +1644,7 @@ New rows:
 - TEXTINPUT-PLACEHOLDER-SPACING (backlog, after #1739): placeholder text draws without letter/word-spacing or text-transform; measure Chrome first.
 - IME-CARET-ONE-RUN (backlog, after #1736): the engine's IME caret (it positions the OS candidate window) still uses the old single-font measure.
 - TEXT-TRANSFORM-EDGES (backlog): lowercase Greek final sigma (σ vs ς at a word end) and capitalize using titlecase, not uppercase.
+- FONT-KERNING-LIGA-OFF (backlog, ZeuzGb 12-07 caret probe): font-kerning:none and font-variant-ligatures/liga 0 aren't honored in text drawing (+8 / +20 px at 60 chars vs Chrome 148).
+- BESTBUY-FOOTER-TEXT-WIDTH (backlog, same probe): bestbuy's footer input text is +11.7 px wide at 60 chars vs Chrome, with #1736 and #1739 applied; not diagnosed.
 - #1699 CONTAINER NOTE (ZeuzGb 12-05): yahoo (6), youtube (286) and x (23) all ship @container rules, so the sheet-level guard in ea580f231 gives no win there. #1699 is being narrowed: the slow path only for elements with a query-container ancestor.
 - SHIELD-CHECK RULE (12-05): before claiming a site win, run the cost-causing scripts' URLs through hiwave_shield::AdBlocker::check. On yahoo, 27 of 40 style-only forced getComputedStyle calls come from blocked trackers (Rapid, Taboola), so (A) is reported shield-off and shield-on.
