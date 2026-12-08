@@ -1522,7 +1522,7 @@ Stage split: build 31.8 s, render 7.5 s, layout 5.9 s. Chrome does about 0.07 ms
   1. background-size as paint-only. wordpress.com accounts for 58% of animation ms.
   2. height and top as a subtree build only (qq.com, epicgames).
   3. The paint-path gaps: svg paint, inherited colour, opacity.
-- RETAINED-STYLES-SPLICE: the D2 boxes-verify arm found 13 pages where the splice differs from a full build (masking WPT, list markers, text-transform, walmart, x, bing, shopify). These must be fixed before REBUILD-CASCADE.
+- RETAINED-STYLES-SPLICE (IN PROGRESS, atlas-impl, 12-07; coordinator chose option (a): the forced splice rides `boxes`): the D2 boxes-verify arm found 13 pages where the splice differs from a full build (masking WPT, list markers, text-transform, walmart, x, bing, shopify). These must be fixed before REBUILD-CASCADE.
 - REBUILD-CASCADE: a timer restyle rebuilds only the dirty subtree (the retained-styles path). Measured on the census before and after.
 - Rejected: turning on INC5 by default. Talos measured it slower: timer relayout 442 ms vs 90 ms.
 
