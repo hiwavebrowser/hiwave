@@ -1810,8 +1810,10 @@ New rows:
   - The rise afterwards is not media. A no-media tab closed the same way grows the same: RSS 513 to 643 to 748 MB at 30 and 60 s; footprint 558 MB to 1.1 GB. That growth is Malloc Small, about 3.7 MB/s of live allocations (+270k in 30 s).
   - Navigating the media tab away instead of closing it grows the same way.
   - Engine and host teardown tests pass on develop: Destroy is sent, the frame store is cleared, and the feed and bytes are released.
-  - Next: rwm-growth, an idle tab with no action vs a tab close, with heap and malloc_history call trees, to find what allocates.
-  status open.
+  - rwm-growth (12-09): the climb needs no tab action. An idle blank tab grows RSS from 403 to 841 MB in 120 s, about 3.7 MB/s.
+  - From 30 s to 100 s that is +487k live allocations and +263 MB, all from the hiwave binary's own code (Rust), about 540 bytes each.
+  - The release build is stripped, so a relinked build with symbols (lanes mavf-symbols) and rwm-growthsym will name the call sites.
+  status open (retitle: idle app malloc climb, not media).
 - MEDIA-PAUSE-AUDIO-HELD (12-08, MSE-M2 implementer): after pause() the CoreAudio output stays held (pmset: coreaudiod PreventUserIdleSystemSleep, audio-out BuiltInSpeakerDevice, still there 13 s into the run, after the pause). Chrome lets it go on pause. Evidence ~/mavf-rw/main/mp4/result.json. status open.
 - MEDIA-REQUEST-FULLSCREEN (12-08, MSE-M2 implementer): `video.requestFullscreen()` does nothing (no promise, no fullscreenchange; the controls' fullscreen button is a no-op by design). Needs Element.requestFullscreen / document.exitFullscreen / fullscreenElement with the window going fullscreen. status open.
 - SHIELD-SETTING-UNWIRED (12-08, MSE-M2 implementer): Settings' "shield" switch (`UserSettings.shield_enabled`, state.rs) is saved but read by nothing: the content views always get the shield interceptor (webview_rustkit.rs `with_shield_counter`), so a user cannot turn ad blocking off. Wire it (new views and the live ones) with a test. status open.
