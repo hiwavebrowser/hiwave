@@ -1826,5 +1826,12 @@ New rows:
     - So full Chrome fails this check when automated. It is a verdict on the environment (a fingerprint/automation check), not a missing capability that only RustKit lacks.
     - RustKit's navigator.webdriver is false (web_platform.js), as the spec says without automation.
     - STOPPED here per the coordinator's bound: whether to go further goes to Pete. The only clean control left is a headed CfT with no automation flags, on aftermath under the real-window lock.
+  - 12-09 headed control (aftermath, rwm-ytcontrol, measurement only):
+    - Setup: Chrome for Testing 148, real window, fresh profile, no automation flags, local NetLog.
+    - Result: the SABR replies go from status 2 to status 1 (attestation OK) at the 4th POST, 2 s after load. That is with no play at all: YouTube drops autoplay=1 on /watch, so it sat at 0:00.
+    - Compare: RustKit's headless capture still had status 2 at 25 s, then 3. Automated Chrome also goes 2 then 3.
+    - So a real, non-automated Chrome passes the attestation; RustKit and automated Chrome do not. The gap is BotGuard's verdict on the environment.
+    - HiWave with no EVAL driver (URL typed into the address bar) did not autoplay either (no play event), so there is no long-play comparison from that arm.
+    - Evidence: ~/mavf-rw/ytcontrol (the NetLog stays local).
   status blocked (Pete).
 - MSE-AUDIO-SWITCH-GAP (12-09, MSE-M2 implementer, low priority; from #1795 R1 finding 3). At an MSE audio quality switch, the new AacOutput is made on the first tick with t >= switch - 0.05. That drops the old output's remaining [t, switch) of queued audio, and the new output's first frame is at the switch. The result is up to about 50 ms of silence at every switch, plus tick jitter. Chrome splices with no gap. Possible fix: hold the old output until t >= switch, or use a smaller threshold, keeping it under the t > fed_to + 0.05 jump test. Red-first: an engine test with a then a22s that measures the gap. status open.
