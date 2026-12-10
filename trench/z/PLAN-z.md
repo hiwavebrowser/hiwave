@@ -1965,3 +1965,5 @@ New rows:
 
 - [ ] ATTR-SELECTOR-CASE (open, coordinator 12-10, from #1827 R1; pre-existing): an uppercase attribute selector `[DATA-X]` doesn't match an HTML element's `data-x` where Chrome 148 does (HTML attribute names are ASCII-case-insensitive in selectors on HTML elements). Red-first vs Chrome. Same review noted: `attr()` in a custom property / `::after` content doesn't resolve.
 - [ ] SVG-FILL-CURRENTCOLOR (open, coordinator 12-10, from #1855 R1; pre-existing): getComputedStyle on an svg child with `fill=currentColor` reads black where Chrome 148 reads the inherited color. Red-first with the #1855 probe page.
+
+- [ ] HAS-CHECKED-PROPERTY (open, coordinator 12-10, from #1722 R1; pre-existing): `.p:has(input:checked)` doesn't apply after script sets `input.checked = true` (property, no attribute write) where Chrome 148 does. Forms/navigation relevant (checkbox-driven UI). Likely the checkedness state change isn't fed to the :has invalidation (STATE-FLAGS path). Red-first vs Chrome; also check `:checked` without :has, `:indeterminate`, `select.value`→`:checked` on option.
