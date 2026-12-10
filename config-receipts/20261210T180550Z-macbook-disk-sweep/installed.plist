@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- DISK-SWEEP, every 21600 s. Rendered by scripts/maint/install_disk_sweep.sh (~, ~/Library/Application Support/hiwave/disk-sweep, 60, , 21600). -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.hiwave.disk-sweep</string>
+  <key>ProgramArguments</key><array>
+    <string>/bin/bash</string><string>~/Library/Application Support/hiwave/disk-sweep/disk_sweep.sh</string>
+  </array>
+  <key>EnvironmentVariables</key><dict>
+    <key>HOME</key><string>~</string>
+    <key>DISK_SWEEP_FLOOR_GB</key><string>60</string>
+    <key>DISK_SWEEP_QUEUES</key><string></string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:~/anaconda3/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartInterval</key><integer>21600</integer>
+  <key>Nice</key><integer>15</integer>
+  <key>LowPriorityIO</key><true/>
+  <key>StandardOutPath</key><string>~/Library/Logs/hiwave/disk-sweep.launchd.log</string>
+  <key>StandardErrorPath</key><string>~/Library/Logs/hiwave/disk-sweep.launchd.log</string>
+</dict></plist>

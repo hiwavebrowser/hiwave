@@ -1,0 +1,68 @@
+gui/501/com.hiwave.disk-sweep = {
+	active count = 0
+	path = ~/Library/LaunchAgents/com.hiwave.disk-sweep.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /bin/bash
+	arguments = {
+		/bin/bash
+		~/Library/Application Support/hiwave/disk-sweep/disk_sweep.sh
+	}
+
+	stdout path = ~/Library/Logs/hiwave/disk-sweep.launchd.log
+	stderr path = ~/Library/Logs/hiwave/disk-sweep.launchd.log
+	inherited environment = {
+		DISPLAY => /var/run/com.apple.launchd.jkZYMS91j0/org.xquartz:0
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.bvKSbvZQ1F/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		PATH => /opt/homebrew/bin:/usr/local/bin:~/anaconda3/bin:/usr/bin:/bin:/usr/sbin:/sbin
+		DISK_SWEEP_FLOOR_GB => 60
+		DISK_SWEEP_QUEUES => 
+		HOME => ~
+		XPC_SERVICE_NAME => com.hiwave.disk-sweep
+	}
+
+	domain = gui/501 [100020]
+	asid = 100020
+	minimum runtime = 10
+	exit timeout = 5
+	nice = 15
+	runs = 1
+	last exit code = 0
+
+	resource coalition = {
+		ID = 2512
+		type = resource
+		state = active
+		active count = 1
+		name = com.hiwave.disk-sweep
+	}
+
+	jetsam coalition = {
+		ID = 2513
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.hiwave.disk-sweep
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	run interval = 3600 seconds
+	sanitizer flags = 0x0
+
+	properties = low priority i/o | inferred program
+}

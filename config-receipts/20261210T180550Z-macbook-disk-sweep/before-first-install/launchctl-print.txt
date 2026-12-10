@@ -1,0 +1,2 @@
+Bad request.
+Could not find service "com.hiwave.disk-sweep" in domain for user gui: 501
