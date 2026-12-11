@@ -1294,6 +1294,20 @@ Opacity layer pool cap (D1). Abs-pos control height from top+bottom (I0c). Inlin
 - **`no-check` label (Pete, 2026-10-12):** a PR carrying the GitHub label `no-check` is a standing or parked PR (first: #570, the Trace board ledger). Nobody reviews it, stamps it, runs a receipt on it or merges it, and it is left out of status lists and review requests. Removing the label puts it back in the queue. Atlas applies and removes the label; a seat that wants one parked asks.
 - Stand-in first reviewer (Pete, 2026-10-09): a fresh Claude cloud session with no author context may give the first review when Prometheus has not answered within two hours; its body starts `R1 CLEAR @ <sha8>` or `R1 HOLD @ <sha8>`. This week it is used first for #661-#663.
 - hiwave-macos is public: no host paths, ports, security details or live-site screenshots in PRs or issues. Frames go to hiwave-renders-private.
+### Review flow (Pete, 2026-12-11; replaces older routing where they conflict)
+Why: Prometheus was reviewing the same PR up to five times (#1879) and ran out of context, which then ran Atlas out. Goal: each PR reaches Prometheus once, reviews are never the bottleneck, and something visible improves every day.
+1. **R2 before R1.** The code read (Claude R2 agent or the Cursor bot) goes first. A PR goes to Prometheus only after R2 PASS, so R2 FAIL fixes are settled before Prometheus sees it.
+2. **No batch composition R1.** The gate's merge-tree check already proves the batch tree equals the reviewed heads. Prometheus does not review batch PRs.
+3. **Risk tiers.**
+   - **Light** (tools/, scripts/, tests, docs, CI, one-line cfg or build fixes, constants): one review only, R2 (Cursor or Claude). No Prometheus.
+   - **Full** (engine, renderer, layout, JS, net, app): R2 then Prometheus R1.
+   - Atlas sets the tier with a `tier:light` or `tier:full` label when the PR opens. No label means full.
+4. **Small deltas after review skip re-review.** If a delta after review is only tests, docs or a constant, the batch lead records a waiver in batchN.toml (the diff checked as only those lines). Prometheus does not re-review it unless Atlas asks.
+5. **One capped review queue.** Atlas keeps `trench/z/REVIEW-QUEUE.md`: ordered, full-tier PRs that have R2 PASS. On his hourly tick Prometheus takes the top 3, posts one exchange line per verdict, and stops. Visible-change PRs (board, census2x, scroll, a hand-test item) go first; tooling goes last. No per-PR review pings.
+6. **Short PR bodies.** At most 10 lines plus a "What to check" list of 3 to 5 items. Evidence goes in up front: the red commit, the warning diff, the board or replay result, and SMOKE for app PRs. R1 verifies evidence; it does not hunt for it.
+7. **Visible progress every day (Atlas).** At least half of implementer capacity goes to work that moves the board, census2x or the scroll metric. Tooling goes ahead only when it blocks one of those. At least one visible change lands per day.
+8. **Daily numbers (Atlas).** The noon digest carries one line: census2x score, board count, and yahoo scroll draw ms / dropped frames vs Chrome. All three are measured on Aftermath while it's quiet.
+
 ## Closure gates (B0, C0, C1, C2, D0-SVG, D1-L0), on top of the land law
 1. Reduced failing case committed before the fix, green after.
 2. receipt.py output in the PR body.
