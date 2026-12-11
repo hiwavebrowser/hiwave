@@ -1982,3 +1982,5 @@ New rows:
 
 - [ ] TIMERS-STARVED-BY-IMAGE-LOAD (open, coordinator 12-10, from #1829 R1 real-window; pre-existing): in the app a 300 ms setTimeout set during parse ran at ~1.6 s, only after slow images arrived — timers don't run while the load waits on images. Chrome runs them on time. Responsiveness + correctness (sites schedule UI work on timers during load). Red-first in a real window vs Chrome; check the event loop's load-wait path.
 - [ ] HEADLESS-SCRIPT-IMG-SRC (open, coordinator 12-10, tooling; from #1829 R1): the headless engine never loads an image whose src a script sets (server answers, no load/error, naturalWidth 0), while the app does. Test-infra gap that blocks headless proof of image behaviour; tooling-first priority.
+
+- [ ] FLAKY-MSE-AUDIO-CLOCK (open, coordinator 12-10, tooling; from #1857 R1): `media_mse_audio_tests::a_stuck_audio_clock_does_not_slow_the_picture` fails under lane load on develop (1/3 at bcec66431 run alone). A wall-clock timing test in the engine suite → make it count-based (frames presented per audio stall) or move it out of the gated suite; retire if always-green otherwise.
