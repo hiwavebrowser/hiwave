@@ -27,3 +27,5 @@ Landing (on the coordinator's GO only): GREEN comment; gh pr merge N --merge --m
   cd ~ && NULL_DIR=~/.null null exchange post --kind broadcast --data-file <json>; batch branches auto-delete on merge.
 Open waivers: none outstanding (#1879, #1882 waivers used in 217). Open follow-up: #1877 dir-key fix, check whether the list-style-type-string-007
   string marker or its item box moved (accepted move in 216). Known live variants on RS-PAIR: yahoo, linkedin, github, walmart, instagram.
+218 (12-11): landed as #1885 (#1883 only; #1880 skipped, still draft; its light-tier waiver is in the batch218.toml header), develop baf600602. a-bank218 queued.
+From 219 on, once #1886 lands: job files must add `--base-bin "$B" --cand-bin "$C"` to the rs_pair.py compare line.
