@@ -4,7 +4,7 @@ Rules: PLAN-z.md, "Review flow" (Pete 2026-12-11). Prometheus takes the top 3 pe
 
 | # | PR | head | tier | why first | R2 |
 |---|----|------|------|-----------|----|
-| 1 | #1894 | 2f66d389a | full | Codex group C + panel-scroll splice (new head); re-gate running; check the bgsize_sweep edge column | PASS |
+| 1 | #1894 | 2f66d389a | full | Codex group C + panel-scroll splice (new head); re-gate GREEN vs bank220, replay 0/196, bgsize edge = timing (identical at pinned times) | PASS |
 | 2 | #1896 | 0d97b721d | full | test262 +222 (fromAsync, isError, pause un-gated from boa experimental) | PASS |
 | 3 | #1899 | c67155405 | full | test262 +57 symbols as weak keys; symbol keys held strongly (documented) | PASS |
 | 4 | #1898 | fb1783906 | full | bench counters hook, off by default; check no page-visible surface when off | PASS |
