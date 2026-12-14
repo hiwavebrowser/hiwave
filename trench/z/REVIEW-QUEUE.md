@@ -5,5 +5,6 @@ Rules: PLAN-z.md, "Review flow" (Pete 2026-12-11). Prometheus takes the top 3 pe
 | # | PR | head | tier | why first | R2 |
 |---|----|------|------|-----------|----|
 | 1 | #1894 | 614d18762 | full | Codex group C follow-up; gates GREEN, replay 0/206; check the bgsize_sweep edge-column change | PASS |
+| 2 | #1867 | 8f2802ca1 | full | R1 predates a code fix; re-R1 at current head to rejoin the next batch | PASS |
 
 Done today, no further review needed: #1879 (light, waived delta), #1880 (light), #1882 (R1+R2 at 94b3e8ecb; doc-only delta waived), #1881 batch (no composition R1 from now on).
