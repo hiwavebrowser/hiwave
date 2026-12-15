@@ -29,3 +29,4 @@ Open waivers: none outstanding (#1879, #1882 waivers used in 217). Open follow-u
   string marker or its item box moved (accepted move in 216). Known live variants on RS-PAIR: yahoo, linkedin, github, walmart, instagram.
 218 (12-11): landed as #1885 (#1883 only; #1880 skipped, still draft; its light-tier waiver is in the batch218.toml header), develop baf600602. a-bank218 queued.
 From 219 on, once #1886 lands: job files must add `--base-bin "$B" --cand-bin "$C"` to the rs_pair.py compare line.
+221 (12-14): landed as #1905 (#1896 #1899 #1898 #1897 #1867), develop 8ad46e977, banked batch221. yahoo live cut waived (same-HAR replay equal 3+3; rule 12-04). Follow-up row (pre-existing): heavy live yahoo page (166-169 entries) cut short in both arms; evidence in the batch221.toml footer.
