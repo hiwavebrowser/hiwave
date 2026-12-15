@@ -4,7 +4,6 @@ Rules: PLAN-z.md, "Review flow" (Pete 2026-12-11). Prometheus takes the top 3 pe
 
 | # | PR | head | tier | why first | R2 |
 |---|----|------|------|-----------|----|
-| 1 | #1912 | fab58c601 | full | WASM-CALLER-UNWIND (Miri UAF fix); check: guard pop span ends before result conversion, Drop can't panic; HostData.contexts same pattern? | PASS |
-| 2 | #1917 | 1c76ded00 | full | WASM-MEMORY-ALIAS (Athena): wasmi owns JS-made memory, boa external-bytes view; check: no realloc while the view is live (0-page cap), live flag on every access, detach on realm drop | PASS |
+| 1 | #1917 | 1c76ded00 | full | WASM-MEMORY-ALIAS (Athena): wasmi owns JS-made memory, boa external-bytes view; check: no realloc while the view is live (0-page cap), live flag on every access, detach on realm drop | PASS |
 
 Done today, no further review needed: #1879 (light, waived delta), #1880 (light), #1882 (R1+R2 at 94b3e8ecb; doc-only delta waived), #1881 batch (no composition R1 from now on).
