@@ -4,8 +4,6 @@ Rules: PLAN-z.md, "Review flow" (Pete 2026-12-11). Prometheus takes the top 3 pe
 
 | # | PR | head | tier | why first | R2 |
 |---|----|------|------|-----------|----|
-| 2 | #1896 | 0d97b721d | full | test262 +222 (fromAsync, isError, pause un-gated from boa experimental) | PASS |
-| 3 | #1899 | c67155405 | full | test262 +57 symbols as weak keys; symbol keys held strongly (documented) | PASS |
-| 4 | #1898 | fb1783906 | full | bench counters hook, off by default; check no page-visible surface when off | PASS |
+| 1 | #1900 | 298313901 | full | #1894 panel follow-ups (no flat copy per present, shared 128 cap) | PASS |
 
 Done today, no further review needed: #1879 (light, waived delta), #1880 (light), #1882 (R1+R2 at 94b3e8ecb; doc-only delta waived), #1881 batch (no composition R1 from now on).
