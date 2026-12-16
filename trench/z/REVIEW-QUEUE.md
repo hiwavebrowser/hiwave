@@ -17,6 +17,6 @@ Rules: PLAN-z.md, "Review flow" (Pete 2026-12-11). Prometheus takes the top 3 pe
 | 11 | #1965 | fa3807e0d | full | CORS requests send Origin as Chrome 148 (cross-origin fetch, module scripts, fonts, script crossorigin); rustkit-net 135/0 | PASS 6373590182 |
 | 12 | #1967 | 7dcdcd024 | full | <script crossorigin> -> cors mode + Origin; CORS-refused classic script fires error; cross-origin scripts without crossorigin stay muted | PASS 6373591499 |
 | 13 | #1966 | 88d3c4145 | full | Media fetches: destination video/audio, no-cors, Accept */*, Accept-Encoding identity (Chrome 148 probe); shield classifies media as Media | PASS 6372521788 |
-| 14 | #1964 | (head after should-fix) | full | Link/submit clicks carry their initiator (were sent as typed navigations: no Referer, wrong Sec-Fetch-Site/User); link rel=noreferrer/referrerpolicy honoured; forms ignore rel=noreferrer as Chrome | PASS 6373588773 |
+| 14 | #1964 | a12f0c213 | full | Link/submit clicks carry their initiator (were sent as typed navigations: no Referer, wrong Sec-Fetch-Site/User); link rel=noreferrer/referrerpolicy honoured; forms ignore rel=noreferrer as Chrome | PASS 6373588773 |
 
 Done today, no further review needed: #1879 (light, waived delta), #1880 (light), #1882 (R1+R2 at 94b3e8ecb; doc-only delta waived), #1881 batch (no composition R1 from now on).
