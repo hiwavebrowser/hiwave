@@ -10,5 +10,6 @@ Rules: PLAN-z.md, "Review flow" (Pete 2026-12-11). Prometheus takes the top 3 pe
 | 4 | #1956 | 4f74f1b67 | full | Athena, first video PR: document.all as HTMLAllCollection with [[IsHTMLDDA]] (Annex B.3.6); YouTube results 23 -> 3699 chars on replay; check: only document.all carries the slot, === / Object.is / ?? unaffected | PASS 6368703181, delta PASS 6369676436 |
 | 5 | #1960 | 5efc786c7 | full | gzip decodes only the first member (Chrome 148 probe: 4 tails all give the first member's 3607 bytes); one-line MultiGzDecoder -> GzDecoder | PASS 6369871486 |
 | 6 | #1957 | c9e8fc462 | full | Remote-crash fix: an untrusted Content-Length / chunk size no longer sizes an allocation (99999999999999 aborted the process); raw and decoded bodies capped at 512 MiB by default on h1/chunked/EOF/h2 | PASS 6369869023, delta PASS 6370182063 |
+| 7 | #1958 | 6e8566bf1 | full | Talos: lazy re-parse mechanism, flag-OFF by default (verify + reparse modes); computed-key methods eager; flag-off inert; rustkit-js 385/0 in all modes | PASS 6370617198 |
 
 Done today, no further review needed: #1879 (light, waived delta), #1880 (light), #1882 (R1+R2 at 94b3e8ecb; doc-only delta waived), #1881 batch (no composition R1 from now on).
