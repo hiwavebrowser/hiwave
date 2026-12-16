@@ -12,6 +12,6 @@ Rules: PLAN-z.md, "Review flow" (Pete 2026-12-11). Prometheus takes the top 3 pe
 | 6 | #1935 | e8a0a3f84 | full | Talos (from Codex): one wrapped quad per repeating background/mask (21,600 tiles -> 2 quads); check: phase incl. round, Space per-tile, bind groups capped and freed, masks | PASS |
 | 7 | #1938 | 468a5505f | full | Talos (from Codex): canvas drawImage negative extents normalized, imageSmoothingEnabled=false nearest, snapshot on write; 14 Chrome-148 cases | PASS |
 | 8 | #1931 | 2bdb2558d | full | Talos: wasm host panic stashed, wasmi unwinds, resume_unwind to the engine boundary; page script never sees it | PASS |
-| 9 | #1946 | a92db582c | full | *.localhost, 127/8, file: trustworthy for client hints / fetch metadata / encoding (matches Chrome probe); check: secure-context and cookie Secure not widened | PASS |
+| 9 | #1946 | 971b6a55a | full | *.localhost, 127/8, file: trustworthy for client hints / fetch metadata / encoding (matches Chrome probe); plus *.localhost always resolves to loopback (re-R2 6366322240); check: secure-context and cookie Secure not widened | PASS |
 
 Done today, no further review needed: #1879 (light, waived delta), #1880 (light), #1882 (R1+R2 at 94b3e8ecb; doc-only delta waived), #1881 batch (no composition R1 from now on).
