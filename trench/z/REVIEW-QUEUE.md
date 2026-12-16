@@ -5,7 +5,7 @@ Rules: PLAN-z.md, "Review flow" (Pete 2026-12-11). Prometheus takes the top 3 pe
 | # | PR | head | tier | why first | R2 |
 |---|----|------|------|-----------|----|
 | 1 | #1944 | 768a61997 | full | zstd: delta since your CLEAR at 9838176e7 = a corrupt later frame (bad checksum / non-frame bytes) fails the body, truncation keeps earlier frames, per a committed Chrome 148 probe; gates batch 234's br/zstd pair | PASS 6367800297 |
-| 2 | #1929 | eaf3762fd | full | SKIP until re-R2 (R2 FAIL 6368729178, height regression). CSS custom properties: your HOLD 6367247021 fixed (sizing keywords / fit-content / calc-size / anchor-size pass the var() size gate; width:var(--w) with --w:max-content = 88 as Chrome); red c3f5653c4 | PASS 6361890706 (docs delta waived) |
+| 2 | #1929 | 19f894866 | full | Height regression fixed (keywords exempt only for width/inline-size; fit-content()/calc-size()/anchor-size()/stretch dropped). CSS custom properties: your HOLD 6367247021 fixed (sizing keywords / fit-content / calc-size / anchor-size pass the var() size gate; width:var(--w) with --w:max-content = 88 as Chrome); red c3f5653c4 | PASS 6369768460 |
 | 3 | #1949 | d96cd28fc | full | Talos: a panicked view never runs script again (timers, network, modules, execute_script, input, image/link listeners, load tail); fresh runtime on navigation clears it; frames retire with their page; engine 3312 pass / same 114 as develop | PASS 6368702400 |
 | 4 | #1956 | 4f74f1b67 | full | Athena, first video PR: document.all as HTMLAllCollection with [[IsHTMLDDA]] (Annex B.3.6); YouTube results 23 -> 3699 chars on replay; check: only document.all carries the slot, === / Object.is / ?? unaffected | PASS 6368703181, delta PASS 6369676436 |
 
