@@ -10,6 +10,7 @@ Rules: PLAN-z.md, "Review flow" (owner, 2026-12-11). R1 split 2026-12-17: Promet
 | 4 | #2009 | d3ec5d0ac | full | CI runner hook into repo + starvation priority: a timed run waiting 20+ min on gate.handed makes new CI jobs yield (ci.yield marker the gate ignores); holder must predate the marker (pid reuse); deadlock walk is a test | PASS 6397798809 |
 | 5 | #1998 | 38a4a039c | full | REPLAY-REFERER-BASE: replay redirects follow Chrome 148 method rules (301/302/303 POST->GET without body; 307/308 keep method/body); Origin kept on the redirected GET only in CORS mode (16 Chrome form rows + fetch rows in docs/diagnostics); live client and replay share redirect_request | PASS 6398366306 |
 | 6 | #2014 | aa4b8e9bc | full | SG0 skeleton (Talos): sg-engine Engine trait (one engine = one run), sg-shell + tools/sg/node_shell.js with identical output contract (entries as JSON array, jobs drained, end in a closure), empty sg-* crates; probes identical on both shells | PASS 6398499898 |
+| 7 | #2019 | 2865774c1 | full | MM fix 3 slice 1 (Athena): script-restyle repaint finds each written root's box via a per-call path map instead of a whole-tree search; check the map is per-call only and the wrong box can't be repainted. ARGOS (after #2009) | PASS 6400942677 |
 
 (Queue reset 2026-12-17: earlier rows all landed.)
 
