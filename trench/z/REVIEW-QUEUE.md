@@ -4,10 +4,15 @@ Rules: PLAN-z.md, "Review flow" (owner, 2026-12-11). R1 split 2026-12-17: Promet
 
 | # | PR | head | tier | why first | R2 |
 |---|----|------|------|-----------|----|
-| 1 | #2049 | 483d2565b | full | Forge `using` disposal: R1 RE-CHECK of delta only (opcode fix 77d42ccba restores call_path_opcodes 8.00 + develop merge); your 7 for-head forms match node+spec; test262 +63/0 lost; rustkit-js 401/0 | PASS 6422901180 |
-| 2 | #1986 | cf7c72221 | full | Talos INTL-ON: ICU data on (owner accepted +15 MB); intl402 2569 -> 2673 with shim, 0 lost; engine-start default-locale test; 32 web_intl tests | PASS 6421588202 |
-| 3 | #2068 | 24be0c871 | full | ORIGIN-REDIRECT-CHAIN: OriginChain tainting per Fetch (cross sticky, hop taints); check the batch compares redirect chains on every replay arm | PASS 6421876088 |
+| 1 | #2076 | a6216b58a | full | Forge sg-bench counters: read-only stats paths, zero cost when off (call_path_opcodes 8.00), deterministic counters. Argos or Prometheus, whoever is first | PASS 6424331355 |
+| 2 | #2006 | de0854a48 | full | already R1 CLEAR; nothing needed unless asked | PASS (carried) |
+| 3 | #2051 | 789b5632f | full | Athena BODY-CHILDLIST: re-check of your HOLD 6424671224 fix, once its delta R2 posts | pending |
+| 4 | #2068 | c6396d22e | full | ORIGIN-REDIRECT-CHAIN: re-check of your HOLD 6423985552 fixes, once its delta R2 posts | pending |
+| 5 | #2078 | 634358de5 | full | CI script-guards 4 shards: no guard file dropped, 20 min timeout | pending |
+| 6 | #1886, #1742, #1809, #1843, #1676 | see PR | full | old PRs being re-pushed by the cleanup implementer; R1 each once its R2 posts | pending |
 
-(Queue reset 2026-12-19: earlier rows all landed.)
+CLEANUP MODE (owner, 12-19): everything that clears review goes into one batch 265, then the weekend stand-down. R1 split from #3579 still holds, but for this batch either Argos or Prometheus may take Forge's full PRs (whoever is first) so nothing stalls.
+
+(Queue reset 2026-12-19 cleanup.)
 
 Done today, no further review needed: #1879 (light, waived delta), #1880 (light), #1882 (R1+R2 at 94b3e8ecb; doc-only delta waived), #1881 batch (no composition R1 from now on).
