@@ -34,3 +34,10 @@ Format: archive tag | ahead_by vs develop | last commit subject
 - `archive/fix/worker-global-scope-classes` | 2 | fix(worker): the dedicated worker's scope is a DedicatedWorkerGlobalScope (WORKER-ANY-TIMEOUT)
 - `archive/fix/ws-signup-field-box` | 3 | test: register column_item_clamp_abspos_tests at its alphabetical place
 - `archive/fix/xhtml-cdata-style` | 3 | fix(dom): read XHTML style and script text as XML; head whitespace stays the head's (XHTML-CDATA-STYLE)
+- live_turn_budget_tests::a_callback_that_does_not_end_is_stopped_at_the_stop_not_the_allowance: wall-clock flake seen 12-19 on the #2068 head (passed 5/5 alone). Needs a deterministic red test / counter-based rewrite. Row for Monday.
+
+## #1809 deferred (2026-12-19)
+clr1809e: develop's idle_turn_retention test fails at f3dc8895b. The new `__a` arg arrays change the GC's garbage count, and the retention allowance scales with it. 6 unpushed commits in ~/Repos/.worktrees/clr-1809 (remote unchanged at 1b9b80894). Monday: rescale the allowance or avoid `__a` on host bookkeeping.
+
+## #1742 note
+R1 said Chrome gives 200x50; pinned Chrome 148 gives 100x50. The test pins tops and heights only. The width gap is its own row.
