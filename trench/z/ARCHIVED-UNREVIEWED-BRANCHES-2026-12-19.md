@@ -41,3 +41,6 @@ clr1809e: develop's idle_turn_retention test fails at f3dc8895b. The new `__a` a
 
 ## #1742 note
 R1 said Chrome gives 200x50; pinned Chrome 148 gives 100x50. The test pins tops and heights only. The width gap is its own row.
+
+## Host-name leak (2026-12-19)
+"busybee" (Forge/Pollux Windows host) is on public develop in docs/HIWAVE_MCP_PLAN.md:265 and docs/diagnostics/2026-10-06/ebay_and_top20_engine_diagnostics.md:3; the name guard misses it. Monday: scrub PR plus a guard blocklist entry. History rewrite is Pete's call (no force-push).
