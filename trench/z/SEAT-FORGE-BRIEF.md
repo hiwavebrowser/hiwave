@@ -59,5 +59,5 @@ Forge is one seat with two possible drivers: Grok Build, and Gemini (Antigravity
 
 ## Driver switch 2026-12-19 (owner trial: Gemini drives)
 - Read HANDOFF.md first, then `git status`. Do NOT push to #2049 (in R1 with Prometheus) or #2046/#2047 (in review) unless a reviewer asks.
-- Your queue, in order: exchange #3571 items (3) counters into JSONL + real sg-bench counter API + sg-diff corpus (test262 language/, JetStream outputs); (4) plan §7 disk settings; then #2041 rework after #2049 lands; then boa_parser lib + sg-engine lib into the gate lanes.
+- Your queue: standing backlog in exchange #3573 (9 items, max 3 PRs open). Earlier detail: exchange #3571 items (3) counters into JSONL + real sg-bench counter API + sg-diff corpus (test262 language/, JetStream outputs); (4) plan §7 disk settings; then #2041 rework after #2049 lands; then boa_parser lib + sg-engine lib into the gate lanes.
 - Your PRs' R1 goes to Prometheus or Argos, never Pollux (Pollux is also Gemini; reviews must be independent).
