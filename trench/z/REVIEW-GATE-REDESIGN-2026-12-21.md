@@ -101,3 +101,9 @@ Steps 1–2 can run alongside the current batch flow. Batches end when step 3 is
 1. Approve merge-first-verify-after (section 1)?
 2. Approve the tiers in section 4, including Cursor counting as R1 for T1?
 3. Scheduled gate times: 3× a day, or nightly only?
+
+## Amendments approved 2026-12-20 (start Monday 06:00 ET)
+
+1. **Batch PRs end Monday.** Work PRs merge themselves once their reviews pass and the per-PR check is green. The existing gate runs on develop's tip on schedule (06:00, 14:00, 22:00 ET and after every 6 merges). Atlas opens revert PRs by hand until the revert bot (build step 3) exists.
+2. **One per-PR check.** The Aftermath smoke (≤15 min) is the only required per-PR check. The GitHub Parity Gate becomes a report on develop's tip, not a per-PR check. Over the last 100 PR runs it took a median of 9 min (p90 14 min), so it was not the main wait; the change removes a second check rather than a slow one.
+3. **Long comments.** Keep a 1–3 line "why" inline; move measurement tables, Chrome numbers and bug histories to a notes file under docs/ keyed by a stable ID. A refactor that removes a comment moves it there; R2 checks this.
