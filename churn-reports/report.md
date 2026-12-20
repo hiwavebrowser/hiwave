@@ -1,6 +1,6 @@
 # Code Churn Analysis Report
 
-**Generated:** 2026-12-13 12:17:55
+**Generated:** 2026-12-20 04:05:45
 
 ## Overview
 
@@ -92,8 +92,8 @@ Files with significantly different modification patterns across repos:
 | Repository | Modifications | Active Line Ranges |
 |------------|---------------|-------------------|
 | hiwave-windows | 1 | 1 |
-| hiwave-linux | 1 | 1 |
 | hiwave-macos | 4 | 121 |
+| hiwave-linux | 1 | 1 |
 
 ### `baselines/chrome-120/builtins/settings/layout-rects.json`
 
@@ -102,8 +102,8 @@ Files with significantly different modification patterns across repos:
 | Repository | Modifications | Active Line Ranges |
 |------------|---------------|-------------------|
 | hiwave-windows | 1 | 1 |
-| hiwave-linux | 1 | 1 |
 | hiwave-macos | 4 | 91 |
+| hiwave-linux | 1 | 1 |
 
 ### `baselines/chrome-148/builtins/settings/layout-rects.json`
 
@@ -112,8 +112,8 @@ Files with significantly different modification patterns across repos:
 | Repository | Modifications | Active Line Ranges |
 |------------|---------------|-------------------|
 | hiwave-windows | 4 | 91 |
-| hiwave-linux | 1 | 1 |
 | hiwave-macos | 3 | 91 |
+| hiwave-linux | 1 | 1 |
 
 ### `baselines/chrome-148/builtins/about/layout-rects.json`
 
@@ -122,8 +122,8 @@ Files with significantly different modification patterns across repos:
 | Repository | Modifications | Active Line Ranges |
 |------------|---------------|-------------------|
 | hiwave-windows | 3 | 81 |
-| hiwave-linux | 1 | 1 |
 | hiwave-macos | 2 | 1 |
+| hiwave-linux | 1 | 1 |
 
 ### `baselines/chrome-120/micro/pseudo-classes/computed-styles.json`
 
@@ -132,8 +132,8 @@ Files with significantly different modification patterns across repos:
 | Repository | Modifications | Active Line Ranges |
 |------------|---------------|-------------------|
 | hiwave-windows | 1 | 1 |
-| hiwave-linux | 1 | 1 |
 | hiwave-macos | 3 | 75 |
+| hiwave-linux | 1 | 1 |
 
 ### `baselines/chrome-148/micro/pseudo-classes/computed-styles.json`
 
@@ -142,8 +142,8 @@ Files with significantly different modification patterns across repos:
 | Repository | Modifications | Active Line Ranges |
 |------------|---------------|-------------------|
 | hiwave-windows | 2 | 75 |
-| hiwave-linux | 1 | 1 |
 | hiwave-macos | 3 | 1 |
+| hiwave-linux | 1 | 1 |
 
 ### `baselines/chrome-148/micro/form-controls/computed-styles.json`
 
@@ -152,8 +152,8 @@ Files with significantly different modification patterns across repos:
 | Repository | Modifications | Active Line Ranges |
 |------------|---------------|-------------------|
 | hiwave-windows | 2 | 74 |
-| hiwave-linux | 1 | 1 |
 | hiwave-macos | 2 | 1 |
+| hiwave-linux | 1 | 1 |
 
 ### `baselines/chrome-148/micro/rounded-corners/computed-styles.json`
 
@@ -162,8 +162,8 @@ Files with significantly different modification patterns across repos:
 | Repository | Modifications | Active Line Ranges |
 |------------|---------------|-------------------|
 | hiwave-windows | 2 | 55 |
-| hiwave-linux | 1 | 1 |
 | hiwave-macos | 2 | 1 |
+| hiwave-linux | 1 | 1 |
 
 ### `baselines/chrome-148/micro/images-intrinsic/computed-styles.json`
 
@@ -172,8 +172,8 @@ Files with significantly different modification patterns across repos:
 | Repository | Modifications | Active Line Ranges |
 |------------|---------------|-------------------|
 | hiwave-windows | 2 | 51 |
-| hiwave-linux | 1 | 1 |
 | hiwave-macos | 2 | 1 |
+| hiwave-linux | 1 | 1 |
 
 ### `baselines/chrome-148/micro/gradients/computed-styles.json`
 
@@ -182,8 +182,8 @@ Files with significantly different modification patterns across repos:
 | Repository | Modifications | Active Line Ranges |
 |------------|---------------|-------------------|
 | hiwave-windows | 2 | 48 |
-| hiwave-linux | 1 | 1 |
 | hiwave-macos | 2 | 1 |
+| hiwave-linux | 1 | 1 |
 
 ## Recommendations
 
@@ -195,7 +195,7 @@ Based on the churn analysis, consider reviewing the following areas:
 
 2. **Line Range Hotspots**
    - Specific line ranges in these files are being modified repeatedly. This may indicate ongoing bug fixes or feature adjustments in localized areas.
-   - Files: `crates/rustkit-engine/src/lib.rs`, `parity-baseline/parity_test_results.json`, `trench/wpt/last-run.json`, `parity-baseline/captures/sticky-scroll.ppm`, `parity-baseline/captures/css-selectors.ppm`
+   - Files: `parity-baseline/captures/css-selectors.ppm`, `crates/rustkit-engine/src/lib.rs`, `trench/wpt/last-run.json`, `parity-baseline/baseline_report.json`, `parity-baseline/captures/sticky-scroll.ppm`
 
 3. **Cross-Platform Synchronization**
    - These files are modified across all repositories. Consider creating a shared module or ensuring changes are consistently applied.
