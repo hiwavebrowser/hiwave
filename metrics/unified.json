@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:01:29.625169",
+  "generated_at": "2026-12-24T17:03:37.492898",
   "platforms": {
     "macos": {
       "parity": 0,
@@ -20,19 +20,18 @@
         "ok": true,
         "warnings": 48
       },
-      "tests_passed": 3527,
+      "tests_passed": 3531,
       "tests_failed": 0,
       "tests_ignored": 38,
-      "tests_total": 3527,
+      "tests_total": 3531,
       "tests_source": "cargo",
-      "git_commit": "0383aa7",
-      "metrics_commit": "0383aa7d",
-      "measured_at": "2026-11-21T07:17:19.400077+00:00",
+      "git_commit": "891e78c",
+      "metrics_commit": "891e78c5",
+      "measured_at": "2026-12-24T15:59:50.703357+00:00",
       "metrics_source": "metrics-history/history.csv",
       "not_collected": {
         "parity_pixel_diff": "requires a GPU adapter; not collectable on a hosted Windows runner. Deliberately omitted rather than emitting the harness's 100.0 default as if it were a measurement."
       },
-      "metrics_stale": true,
       "perf_grade": "?"
     },
     "linux": {
@@ -57,10 +56,6 @@
     }
   },
   "history": [
-    {
-      "date": "2026-09-23",
-      "macos": 97.31
-    },
     {
       "date": "2026-09-24",
       "macos": 0
@@ -415,6 +410,10 @@
     },
     {
       "date": "2026-12-23",
+      "macos": 0
+    },
+    {
+      "date": "2026-12-24",
       "macos": 0
     }
   ],
