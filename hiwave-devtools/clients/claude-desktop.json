@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hiwave-devtools": {
+      "command": "/path/to/hiwave/hiwave-devtools/bin/hiwave-devtools-mcp",
+      "args": [],
+      "env": {
+        "HIWAVE_REPO": "/path/to/hiwave-macos"
+      }
+    }
+  }
+}

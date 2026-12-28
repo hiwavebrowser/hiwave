@@ -1,0 +1,16 @@
+{
+  "name": "hiwave-devtools",
+  "displayName": "HiWave DevTools",
+  "version": "1.0.0",
+  "description": "Drive HiWave (RustKit + Striped Gorilla JS) and compare visual rendering against Chrome via structured DOM, CSS cascade, layout, and paint introspection without excessive screenshots.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "HiWave Team"
+  },
+  "repository": "https://github.com/hiwavebrowser/hiwave",
+  "suggestedPrompts": [
+    "Compare HiWave vs Chrome rendering on websuite/cases/card-grid/index.html without screenshots and identify the first divergence root",
+    "Inspect CSS cascade provenance and display list paint commands for a failing layout fixture in HiWave",
+    "Run a URL in HiWave with Striped Gorilla JS enabled, check console errors, and diff against Chrome"
+  ]
+}

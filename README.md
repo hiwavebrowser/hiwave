@@ -12,6 +12,7 @@
 <p align="center">
   <a href="#platform-status">Status</a> •
   <a href="#recent-progress">Progress</a> •
+  <a href="#hiwave-devtools-mcp--antigravity-plugin">DevTools &amp; MCP</a> •
   <a href="#what-is-hiwave">What is HiWave?</a> •
   <a href="#downloads">Downloads</a> •
   <a href="#platforms">Platforms</a> •
@@ -207,6 +208,33 @@ xvfb-run python3 scripts/parity_swarm.py --scope all
 ```
 
 *The scheduled [parity workflow](https://github.com/hiwavebrowser/hiwave/actions/workflows/parity-unified.yml) last completed on 2026-11-05; its runs since then were cancelled. Current macOS figures come from the batch gate described in [Recent progress](#recent-progress).*
+
+---
+
+## HiWave DevTools (MCP & Antigravity Plugin)
+
+[`hiwave-devtools/`](hiwave-devtools/) provides an **Antigravity plugin** and a **universal stdio MCP server** for driving HiWave (RustKit + Striped Gorilla JS) and comparing visual rendering against pinned Chrome 148 **without excessive screenshots**.
+
+Instead of repeatedly capturing and visually diffing full-page screenshots, agents call `hiwave_compare_chrome` to run HiWave and Chrome in parallel and receive structured stage-by-stage attribution (`DOM -> STYLE -> GEOMETRY -> PAINT`), the `first_innermost` divergence root, exact computed-style and box deltas (`dx`/`dy`/`dw`/`dh`), Striped Gorilla JS console/exception telemetry, and RustKit CSS cascade provenance (winning rule + overridden declarations). Opt-in PNG screenshots, crops, pixel-diff percentages, and red/blue box overlays remain available via `hiwave_screenshot` when paint/rasterization itself needs visual inspection.
+
+### Install
+
+```bash
+# 1. Build HiWave's headless binaries in hiwave-macos
+cd hiwave-macos
+cargo build -p parity-capture -p hiwave-mcp
+(cd tools/parity_oracle && npm ci)
+
+# 2. Install as an Antigravity plugin (~/.gemini/config/plugins/hiwave-devtools)
+cd ../hiwave-devtools
+./scripts/install-antigravity-plugin.sh ../hiwave-macos
+
+# 3. Or print ready-to-use MCP configs for other LLM suites
+#    (Claude Code, Claude Desktop, Cursor, Codex CLI, Gemini CLI, VS Code)
+./scripts/install-mcp.sh
+```
+
+See [`hiwave-devtools/README.md`](hiwave-devtools/README.md) for the full 14-tool reference, client templates, and self-test suite.
 
 ---
 
@@ -496,6 +524,7 @@ hiwave/
 ├── hiwave-windows/     # Windows app (RustKit engine)
 ├── hiwave-macos/       # macOS app (RustKit engine)
 ├── hiwave-linux/       # Linux app (RustKit engine)
+├── hiwave-devtools/    # Antigravity plugin & universal MCP server for Chrome-vs-HiWave introspection
 ├── churn-report/       # Code churn analysis tool (submodule)
 ├── churn-reports/      # Generated churn analysis reports
 ├── community/          # Ways to help and collaborate

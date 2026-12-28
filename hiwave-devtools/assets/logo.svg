@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="hw-bg" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="hw-wave" x1="26" y1="64" x2="102" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square badge with ~10% outer margin -->
+  <rect x="12" y="12" width="104" height="104" rx="24" fill="url(#hw-bg)" stroke="#38BDF8" stroke-width="2.5"/>
+  <!-- Stylized wave crest + browser split indicator -->
+  <path d="M28 74C38 50 50 44 62 56C72 66 84 62 100 44" stroke="url(#hw-wave)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 89C40 72 52 70 64 79C75 87 86 85 100 71" stroke="#7DD3FC" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Precision node dot -->
+  <circle cx="96" cy="44" r="5" fill="#FDE047"/>
+</svg>

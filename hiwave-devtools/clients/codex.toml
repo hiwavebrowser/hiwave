@@ -1,0 +1,6 @@
+[mcp_servers.hiwave-devtools]
+command = "/path/to/hiwave/hiwave-devtools/bin/hiwave-devtools-mcp"
+args = []
+
+[mcp_servers.hiwave-devtools.env]
+HIWAVE_REPO = "/path/to/hiwave-macos"

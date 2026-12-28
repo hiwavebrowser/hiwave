@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Portable launcher for the HiWave DevTools MCP server.
+# Works from GUI apps (Antigravity, Claude Desktop, Cursor, VS Code) and shells
+# (Claude Code, Codex CLI, Gemini CLI) where ~/.zshrc PATH may not be loaded.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PLUGIN_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+# Ensure common macOS tool locations (Homebrew, Cargo, Anaconda) are on PATH
+export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.cargo/bin:$HOME/anaconda3/bin:$HOME/miniconda3/bin:$PATH"
+
+# Locate Python 3 (preferring HIWAVE_PYTHON or an interpreter with Pillow)
+PYTHON_BIN="${HIWAVE_PYTHON:-}"
+if [[ -z "$PYTHON_BIN" ]]; then
+  for cand in \
+    "$HOME/anaconda3/bin/python3" \
+    "$HOME/miniconda3/bin/python3" \
+    "/opt/homebrew/bin/python3" \
+    "$(command -v python3 2>/dev/null || true)" \
+    "/usr/bin/python3"; do
+    if [[ -n "$cand" && -x "$cand" ]]; then
+      PYTHON_BIN="$cand"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$PYTHON_BIN" ]]; then
+  echo "hiwave-devtools-mcp: python3 not found" >&2
+  exit 1
+fi
+
+exec "$PYTHON_BIN" -u "$PLUGIN_ROOT/mcp/server.py" "$@"
