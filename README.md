@@ -59,35 +59,32 @@ evidence of pixel fidelity. Details in
 The macOS parity badge reads from a metrics feed that has not been refreshed,
 so it shows a stale figure. The measured macOS numbers are the ones below.
 
-### V1.6.0 on all three platforms (2026-11-21)
+### V1.8.0 on macOS (2026-12-29)
 
-All three platforms ship the same RustKit engine (hiwave-macos `develop` through batch 117). macOS is the reference tree, where engine work lands first. Windows and Linux are synced from it and measured against Chrome for Testing 148 on their own OS.
+macOS is the reference tree where RustKit and Striped Gorilla engine work lands first (`hiwave-macos` **V1.8.0**). Windows (**V1.6.1**, 2026-12-25) and Linux (**V1.6.0**, 2026-11-21) have not yet been synced to the V1.8.0 engine tree.
 
-| | macOS | Linux | Windows |
+| | macOS | Windows | Linux |
 |---|---|---|---|
-| Browser-interface board, rows matching Chrome 148 | 41 / 42 | 38 / 42 | 17 / 42 |
-| Mean elements out of place on that board | — | 2.2 | 65 |
-| Test suite at the release head | 2,911 headless engine tests passing | 6,528 passing, 33 known failures, 0 unexpected | CI green, 162 native shell tests |
-| Release notes | [V1.6.0](https://github.com/hiwavebrowser/hiwave-macos/releases/tag/V1.6.0) | [V1.6.0 (Linux)](https://github.com/hiwavebrowser/hiwave-linux/releases/tag/V1.6.0) | [V1.6.0 (Windows)](https://github.com/hiwavebrowser/hiwave-windows/releases/tag/V1.6.0) |
+| Latest release | [V1.8.0](https://github.com/hiwavebrowser/hiwave-macos/releases/tag/V1.8.0) (2026-12-29) | [V1.6.1 (Windows)](https://github.com/hiwavebrowser/hiwave-windows/releases/tag/V1.6.1) (2026-12-25) | [V1.6.0 (Linux)](https://github.com/hiwavebrowser/hiwave-linux/releases/tag/V1.6.0) (2026-11-21) |
+| JavaScript engine | Striped Gorilla (`crates/sg-*`) | Boa (pre-1.8 sync) | Boa (pre-1.8 sync) |
+| Browser-interface board vs Chrome 148 | 42 / 42 (2026-12-16 gate; not yet re-run on V1.8.0) | 17 / 42 (at V1.6.0) | 38 / 42 (at V1.6.0) |
+| Test suite (measured at release) | 4,276 headless engine lib; 1,277 default engine lib; 1,106 layout; 1,095 bindings; 441 app; 290 renderer; 242 net; 183 http; 176 js+sg; 115 parity-capture; 72+9 media; 36 image; 1,995 Python guards (`55deb41a1`) | CI green, 162 native shell tests (at V1.6.0) | 6,528 passing, 33 known failures (at V1.6.0) |
 
-macOS also measures:
-- **Fixed-page campaign:** 26 / 26 cases, 0.405% mean pixel difference from Chrome 148.
-- **Real-window interaction checks:** 570 pass, 1 fail, 1 not run, in each of two runs.
-- **test262:** 96,520 of 103,352 runs pass (93.39%).
+macOS V1.8.0 also measures:
+- **test262 (`2e58f87`, Striped Gorilla + Intl):** 99,988 / 103,352 runs pass (96.75%) in `summary.txt` (100,022 / 103,352 = 96.78% in `expectations.txt`, `Temporal` 99.94%; up from 96,520 at V1.6.0 and 97,538 at V1.7.1).
+- **Load-time overhaul vs pre-perf `develop` (`d3543f333` → `9ca9415ab`):** synthetic `heavy_subresources` 912.8 ms → **434.6 ms** (-52.4% / 2.10× faster, 90 → 13 TCP connections); `shield_burst` 1,040.5 ms → **361.7–551.1 ms** (-47% to -65%).
+- **Live Top-20 real-site A/B (`tools/site_ab/ab.py` vs `d3543f333`):** **-12% to -28% faster** across Google, Facebook, Instagram, Shopify, Apple, Weather, X, and Wikipedia (-3% to -9% on Reddit, LinkedIn, Netflix) at 0.00%–0.21% cross-arm pixel diff.
 
-New this release:
-- Large scripts run: the per-script limit is 16 MiB, so YouTube's and Netflix's main bundles execute.
-- CSS transitions cover many more properties.
-- Animation timing runs on one 60 Hz page clock.
-- Canvas 2D gains `getImageData` and `putImageData`.
-- Floats, box shadows and `<select>` render closer to Chrome.
-- Linux text line metrics match Chrome's, which took the Linux board from 22 to 38 of 42 rows matching (the 4 remaining rows differ only by one error-message box Chrome draws on the report page).
+New in V1.8.0 (macOS):
+- **Striped Gorilla JS engine** replaces the vendored Boa runtime (`boa_engine`/`boa_gc`/`boa_string` removed).
+- **Same-origin `<iframe>` documents and WebAssembly (`wasmi`)** enabled by default in the macOS app, alongside IndexedDB 3.0, AVIF image decoding, and Chrome 148 style parity.
+- **Six-phase performance overhaul:** persistent HTTP/2 + HTTP/1.1 keep-alive connection pooling, RFC 9111 `Vary`/304 shared HTTP cache, lock-free parallel Shield, non-blocking media CSS / demand-filtered async fonts / `<img loading="lazy">` / `<link rel="preconnect">`, shared Metal GPU device, pooled `DrawArena` GPU buffers, 256 MiB VRAM LRU texture cache, shared 2–6 thread CPU image decode pool, end-of-turn deferred paint coalescing, 2 s idle content-thread parking, zero-swizzle BGRA video upload, and LRU live-tab memory cap.
 
-Known gaps:
-- youtube.com runs its bundle but stops at a startup error.
-- Windows text measurement still trails macOS and Linux.
-- JavaScript coverage is partial.
-- There is no WebAssembly and no media playback, and same-origin iframes are behind a flag.
+Known gaps / work in progress:
+- **Still working on video playback** (AVFoundation/VideoToolbox and MediaSource Extensions stability and playback speed across live sites) **and a few remaining page-loading issues** on complex sites.
+- No JIT yet (Striped Gorilla and `wasmi` run interpreted); Speedometer, MotionMark, JetStream, Census2x, and WPT have not yet been re-measured on V1.8.0.
+- Cross-origin iframes and on-disk cookie persistence are not enabled yet.
+- Windows and Linux have not yet been synced to V1.8.0.
 
 **Per-platform engine status** (what actually renders, what is parsed-but-inert,
 known gaps): see each platform README —
@@ -96,17 +93,16 @@ known gaps): see each platform README —
 
 ## Recent progress
 
-Status as of 2026-11-16, macOS tree. Details and a source for every number:
-[docs/PROGRESS-2026-11.md](docs/PROGRESS-2026-11.md).
+Status as of 2026-12-29, macOS tree. Full details and sources for every number:
+[docs/PROGRESS-2026-12.md](docs/PROGRESS-2026-12.md) (earlier November report:
+[docs/PROGRESS-2026-11.md](docs/PROGRESS-2026-11.md)).
 
-- **Releases:** V1.6.0 on all three platforms on 2026-11-21; on macOS, V1.5.0 on 2026-11-14, after V1.4.0 (10-24), V1.3.0 (10-12), V1.2.0 (10-02) and V1.1.0 (09-24).
-- **Gated batches:** since 2026-11-02 every change to hiwave-macos lands in a batch. Each pull request is reviewed independently, and the batch merges only after one combined gate on a Mac: unit and integration suites, a 26-page capture campaign, a 42-state board of the browser's own interface, a 19-site A/B run against the previous build, a Web Platform Tests subset, and two passes of 572 real-window interaction checks. Batch numbering reached 95 on 2026-11-16.
-- **Tests:** the headless engine suite grew from 1,496 passing tests at batch 1 (2026-11-02) to 2,588 at `develop` `d4455b45` (2026-11-16); script bindings from 428 to 732; layout from 881 to 978.
-- **Real window:** 570 of 572 interaction checks pass. Cmd+T and Cmd+W take 157 to 164 ms.
-- **Frame pacing:** the real window went from about 52 to 60 frames per second in November. A 3-second probe counts 179 to 181 frames, the same count as Chrome on the same Mac.
-- **Browser interface:** 39 of 42 interface states match the Chrome reference, up from 21 of 42 on 2026-11-09.
-- **Behind a flag or planned:** same-origin iframes are on `develop` behind a flag, off by default. WebAssembly has an approved plan and has not shipped. A baseline JIT is at the plan stage, with no decision made.
-- **Where the engine is behind:** the current priority is the stress suites (Speedometer, MotionMark, JetStream), and RustKit is not at Chrome's level on them. MotionMark now completes end to end; one run scored 52.16 overall, and two of its eight subtests still score at the floor. At V1.5.0 no stress suite produced a score.
+- **Releases:** **V1.8.0** on macOS (2026-12-29), following V1.7.1 (12-25), V1.7.0 (12-12), V1.6.0 across all three platforms (11-21; Windows V1.6.1 on 12-25), V1.5.0 (11-14), V1.4.0 (10-24), V1.3.0 (10-12), V1.2.0 (10-02), and V1.1.0 (09-24).
+- **Striped Gorilla JS engine:** replaced Boa runtime in `hiwave-macos` (`#2589`, `#2592`, `#2593`), raising test262 pass rate to **96.75%** (`99,988 / 103,352` in `summary.txt`; `96.78%` in `expectations.txt`, including `Temporal` at 99.94% and `Intl`).
+- **Six-phase loading, threading & GPU overhaul (`#2616`–`#2622`):** cut synthetic subresource load time by **-52.4%** (912.8 → 434.6 ms; 90 → 13 TCP connections), shield-burst load time by **-47% to -65%**, and live Top-20 real-site load times by **-12% to -28%** across Google, Facebook, Instagram, Shopify, Apple, Weather, X, and Wikipedia with 0.00%–0.21% pixel diff.
+- **Tests:** headless `rustkit-engine` lib tests grew from 1,496 (2026-11-02) → 2,588 (11-16) → 3,740 (12-16) → **4,276** (12-29); `rustkit-layout` to **1,106**; `rustkit-bindings` to **1,095**; `rustkit-net` to **242**; Python script guards to **1,995** across 135 files.
+- **Now enabled by default (macOS app):** same-origin `<iframe>` documents (`nested_contexts`) and WebAssembly (`wasmi`) (`#2613`), plus AVIF image decoding and IndexedDB 3.0.
+- **Work in progress:** video playback (AVFoundation/VideoToolbox + MSE stability and speed across live sites) and a few remaining page-loading edge cases are actively being worked on; a JIT has not shipped yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/commit-history-dark.svg">
@@ -282,7 +278,7 @@ While most browsers are designed to keep you scrolling endlessly, HiWave activel
 
 ### Built Different
 
-Unlike Chrome, Firefox, or Safari, **HiWave runs on RustKit** — our own browser engine written in Rust. HTML, CSS, layout, painting and the web APIs are the project's own code; JavaScript runs on a vendored copy of the open-source Boa engine, also written in Rust.
+Unlike Chrome, Firefox, or Safari, **HiWave runs on RustKit** — our own browser engine written in Rust. HTML, CSS, layout, painting, web APIs, and (on macOS V1.8.0+) the **Striped Gorilla** JavaScript VM are the project's own Rust code.
 
 ⚠️ **RustKit Development Status**: RustKit is actively under development and may contain rendering bugs and visual inconsistencies. For the most stable experience, use the WebView/WebKit variants which rely on system rendering engines. RustKit variants are recommended for testing and development purposes.
 
@@ -408,8 +404,8 @@ This repository is the umbrella project containing all HiWave components:
 
 | Platform | Repository | Status |
 |----------|------------|--------|
-| 🪟 **Windows** | [hiwave-windows](https://github.com/hiwavebrowser/hiwave-windows) | Alpha — RustKit engine, synced from macOS. **V1.6.0** released 2026-11-21 |
-| 🍎 **macOS** | [hiwave-macos](https://github.com/hiwavebrowser/hiwave-macos) | Alpha — RustKit engine; the reference platform. **V1.6.0** released 2026-11-21 |
+| 🪟 **Windows** | [hiwave-windows](https://github.com/hiwavebrowser/hiwave-windows) | Alpha — RustKit engine, synced from macOS. **V1.6.1** released 2026-12-25 |
+| 🍎 **macOS** | [hiwave-macos](https://github.com/hiwavebrowser/hiwave-macos) | Alpha — RustKit + Striped Gorilla JS; the reference platform. **V1.8.0** released 2026-12-29 |
 | 🐧 **Linux** | [hiwave-linux](https://github.com/hiwavebrowser/hiwave-linux) | Alpha — RustKit engine, synced from macOS. **V1.6.0** released 2026-11-21 |
 
 Each platform is a git submodule pinned to that repo's `master`; each repo has its own README with platform-specific build instructions.
