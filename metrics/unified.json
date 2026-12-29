@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:37:52.807374",
+  "generated_at": "2026-12-29T17:43:40.725906",
   "platforms": {
     "macos": {
       "parity": 0,
@@ -12,7 +12,7 @@
         "images": 0
       },
       "tier_a_pass_rate": 0.4,
-      "git_commit": "6a3278d",
+      "git_commit": "512e59c",
       "perf_grade": "?"
     },
     "windows": {
@@ -56,10 +56,6 @@
     }
   },
   "history": [
-    {
-      "date": "2026-09-28",
-      "macos": 0
-    },
     {
       "date": "2026-09-29",
       "macos": 0
@@ -414,6 +410,10 @@
     },
     {
       "date": "2026-12-28",
+      "macos": 0
+    },
+    {
+      "date": "2026-12-29",
       "macos": 0
     }
   ],
