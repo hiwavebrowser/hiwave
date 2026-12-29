@@ -72,7 +72,7 @@ Custom browser engine written in Rust. Key crates, in each platform repo's `crat
 - `rustkit-text` - Text shaping (replaced dwrote)
 
 **Web Platform:**
-- `rustkit-js` - JavaScript (Boa engine)
+- `rustkit-js` + `sg-*` - JavaScript (Striped Gorilla VM on macOS V1.8.0+; Boa on pre-1.8 Windows/Linux)
 - `rustkit-bindings` - JS <-> DOM bridge
 - `rustkit-net` - Networking, fetch, downloads
 - `rustkit-http` - HTTP client (replaced reqwest)
